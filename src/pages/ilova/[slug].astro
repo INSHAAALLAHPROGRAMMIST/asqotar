@@ -1,0 +1,115 @@
+---
+import Asos from '../../layouts/Asos.astro';
+import { ilovalar, type Ilova } from '../../data/ilovalar';
+import { EGA, hajm, oxirgiVersiya } from '../../lib/releaselar';
+
+export function getStaticPaths() {
+  return ilovalar.map((ilova) => ({ params: { slug: ilova.slug }, props: { ilova } }));
+}
+
+const { ilova } = Astro.props as { ilova: Ilova };
+const versiya = await oxirgiVersiya(ilova);
+const manba = `https://github.com/${EGA}/${ilova.repo}`;
+
+// Reyting yöq: özimizdan baho töqimaymiz.
+const belgi = versiya && {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: ilova.nom,
+  description: ilova.tavsif,
+  operatingSystem: ilova.platforma,
+  applicationCategory: 'UtilitiesApplication',
+  softwareVersion: versiya.raqam,
+  downloadUrl: versiya.fayllar[0]!.url,
+  inLanguage: 'uz-Latn',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'UZS' },
+};
+const belgilar = [
+  ...(belgi ? [belgi] : []),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Asqotar', item: Astro.site!.href },
+      { '@type': 'ListItem', position: 2, name: ilova.nom, item: new URL(Astro.url.pathname, Astro.site).href },
+    ],
+  },
+];
+---
+
+<Asos sarlavha={ilova.sarlavha} tavsif={ilova.tavsif} rang={ilova.rang} belgi={belgilar} rasm={`/og/${ilova.slug}.png`}>
+  <div class="ilova-bosh">
+    <img class="ikonka" src={`/ikonka/${ilova.slug}.svg`} alt="" width="96" height="96" />
+    <div>
+      <h1>{ilova.nom}</h1>
+      <p class="kirish">{ilova.qisqa}</p>
+    </div>
+  </div>
+
+  {
+    versiya ? (
+      <>
+        <div class="yuklash">
+          {versiya.fayllar.map((f, n) => (
+            <a class:list={['tugma', { asosiy: n === 0 }]} href={f.url} rel="nofollow">
+              {f.yorliq}
+              <small>
+                {hajm(f.hajm)}
+                {f.izoh && ` · ${f.izoh}`}
+              </small>
+            </a>
+          ))}
+        </div>
+        <p class="malumot">
+          Versiya {versiya.raqam}
+          {versiya.sinov && ' (sinov)'} · <time datetime={versiya.sana}>{versiya.sana}</time> · {ilova.talab} ·{' '}
+          <a href={versiya.sahifa}>özgarişlar</a>
+        </p>
+      </>
+    ) : (
+      <p class="ogoh">Tez orada: tayyor fayl hali eʼlon qilinmagan.</p>
+    )
+  }
+
+  {ilova.ogohlantirish && <p class="ogoh">{ilova.ogohlantirish}</p>}
+
+  <h2>Nima qiladi</h2>
+  <ul>{ilova.imkoniyatlar.map((m) => <li>{m}</li>)}</ul>
+
+  <h2>Bilib qöying</h2>
+  <ul>{ilova.chegaralar.map((m) => <li>{m}</li>)}</ul>
+
+  {
+    ilova.maxfiylik && (
+      <>
+        <h2>Ruxsatlar va maxfiylik</h2>
+        <p>{ilova.maxfiylik.internet}</p>
+        <p>
+          <a href={`/maxfiylik/${ilova.slug}/`}>{ilova.nom}: maxfiylik siyosati</a>
+        </p>
+      </>
+    )
+  }
+
+  {
+    ilova.savollar.length > 0 && (
+      <>
+        <h2>Savol-javob</h2>
+        {ilova.savollar.map((s) => (
+          <details>
+            <summary>{s.savol}</summary>
+            <p>{s.javob}</p>
+          </details>
+        ))}
+      </>
+    )
+  }
+
+  <h2>Kod va litsenziya</h2>
+  <p>
+    <a href={`/shartlar/${ilova.slug}/`}>{ilova.nom}: foydalaniş şartlari</a> ·{' '}
+    <a href={manba}>Manba kodi GitHub’da</a>
+  </p>
+  {ilova.mualliflik && <p class="malumot">{ilova.mualliflik}</p>}
+  <p class="malumot">{ilova.eskiImlo}</p>
+</Asos>

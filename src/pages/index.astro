@@ -1,0 +1,74 @@
+---
+import Asos from '../layouts/Asos.astro';
+import Vitrina from '../components/Vitrina.astro';
+import { ilovalar } from '../data/ilovalar';
+
+const guruhlar = [
+  { nom: 'Android', royxat: ilovalar.filter((i) => i.platforma === 'Android') },
+  { nom: 'Windows', royxat: ilovalar.filter((i) => i.platforma === 'Windows') },
+];
+
+const belgi = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Asqotar',
+    alternateName: 'Asqotar ilovalari',
+    url: Astro.site?.href,
+    inLanguage: 'uz-Latn',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: ilovalar.map((i, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      name: i.nom,
+      url: new URL(`/ilova/${i.slug}/`, Astro.site).href,
+    })),
+  },
+];
+---
+
+<Asos
+  sarlavha="Asqotar — reklamasiz özbek ilovalari (o’zbekcha ilovalar)"
+  tavsif="Reklamasiz va akkauntsiz ilovalar: PDF körgiç, test ilovasi, özbek klaviaturasi, matnni ovozga aylantiriş, hujjat tablari va tozalagiçlar."
+  belgi={belgi}
+>
+  <h1>Asqotar — beozor ilovalar</h1>
+  <p class="kirish">
+    Kundalik işda asqotadigan, reklamasiz va akkauntsiz ilovalar. Köpçiligi internetsiz işlaydi. Davra — istisno: u Telegram akkaunti va internet talab qiladi.
+  </p>
+
+  <Vitrina ilovalar={ilovalar.filter((i) => !i.karuseldaEmas)} />
+
+  <div id="ilovalar">
+    {
+      guruhlar.map((g) => (
+        <section>
+          <h2>{g.nom} uçun</h2>
+          <ul class="tokcha">
+            {g.royxat.map((i) => (
+              <li>
+                <article class="karta" style={`--rang:${i.rang}`}>
+                  <img src={`/ikonka/${i.slug}.svg`} alt="" width="56" height="56" />
+                  <div>
+                    <h3>
+                      <a href={`/ilova/${i.slug}/`}>{i.nom}</a>
+                    </h3>
+                    <p>{i.qisqa}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="malumot">
+    Asqotar — o‘zbekcha bepul ilovalar: PDF ko‘rgich, o‘zbek klaviaturasi, test ilovasi, matnni ovozga aylantirish,
+    telefon va kompyuterni tozalash dasturlari.
+  </p>
+</Asos>

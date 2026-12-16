@@ -1,0 +1,10 @@
+{
+  "name": "asqotar",
+  "compatibility_date": "2026-12-01",
+  // Faqat statik fayllar, server kodi yöq
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Domen Cloudflare'da «Active» bölgaç işlaydi
+  "routes": [{ "pattern": "asqotar.uz", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

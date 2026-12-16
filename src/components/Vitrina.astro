@@ -1,0 +1,438 @@
+---
+// Aylana tokça: faqat CSS 3D. JavaScript öçsa ham aylanadi va havolalar işlaydi;
+// skript surişni, tugmalarni va klaviatura bilan yurişni qöşadi.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Ilova } from '../data/ilovalar';
+
+interface Props {
+  ilovalar: Ilova[];
+}
+
+const { ilovalar } = Astro.props;
+// Toq sonda oldda va ortda bir vaqtda örtaga heç kim kelmaydi: ikki köz işorasi navbatlaşadi.
+if (ilovalar.length % 2 === 0) throw new Error(`Karuselda ilovalar soni toq bölsin, hozir ${ilovalar.length}`);
+// Ikonka sahifa içiga qöyiladi: ikki nuqtasi «köz qisişi» uçun CSS unga yeta olsin.
+const rasm = (slug: string) =>
+  readFileSync(join(process.cwd(), 'public', 'ikonka', `${slug}.svg`), 'utf-8').replace(
+    'width="512" height="512"',
+    'aria-hidden="true" focusable="false"',
+  );
+---
+
+<div class="vitrina" role="group" aria-label="Ilovalar vitrinasi" style={`--n:${ilovalar.length}`}>
+  <div class="sahna">
+    <ul class="halqa">
+      {ilovalar.map((i, n) => (
+        <li style={`--i:${n};--rang:${i.rang}`}>
+          <a href={`/ilova/${i.slug}/`} draggable="false">
+            <span class="belgi" set:html={rasm(i.slug)} />
+            <span class="nom">{i.nom}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="izohlar" aria-hidden="true">
+    {ilovalar.map((i) => <p>{i.qisqa}</p>)}
+  </div>
+  <div class="boshqaruv" hidden>
+    <button type="button" data-yon="-1" aria-label="Oldingi ilova">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="chiziq" d="M14.5 6 8.5 12l6 6" /></svg>
+    </button>
+    <button type="button" data-toxtat aria-label="Aylanişni töxtatiş">
+      <svg class="pauza" viewBox="0 0 24 24" aria-hidden="true"><path class="chiziq" d="M9 7v10M15 7v10" /></svg>
+      <svg class="yur" viewBox="0 0 24 24" aria-hidden="true"><path class="toliq" d="M9 7l8 5-8 5z" /></svg>
+    </button>
+    <button type="button" data-yon="1" aria-label="Keyingi ilova">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="chiziq" d="m9.5 6 6 6-6 6" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const vitrina = document.querySelector<HTMLElement>('.vitrina');
+  const harakatsiz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (vitrina && !harakatsiz) {
+    const sahna = vitrina.querySelector<HTMLElement>('.sahna')!;
+    const halqa = vitrina.querySelector<HTMLElement>('.halqa')!;
+    const bandlar = [...halqa.children] as HTMLElement[];
+    const izohlar = [...vitrina.querySelectorAll<HTMLElement>('.izohlar p')];
+    const boshqaruv = vitrina.querySelector<HTMLElement>('.boshqaruv')!;
+    const toxtat = vitrina.querySelector<HTMLButtonElement>('[data-toxtat]')!;
+    const n = bandlar.length;
+    const qadam = 360 / n;
+
+    let burchak = 0;
+    let nishon: number | null = null;
+    let aylansin = true;
+    let ustida = false;
+    let fokusda = false;
+    let boshX: number | null = null;
+    let boshBurchak = 0;
+    let surildi = false;
+    let oldingi = -1;
+    let vaqt = 0;
+    let kadr = 0;
+
+    // Har ikonkaning ikki nuqtasi: ikki köz
+    const kozlar = bandlar.map((b) => [...b.querySelectorAll('circle[cy^="3"]')]);
+    const yumuq = [
+      { transform: 'scaleY(1)' },
+      { transform: 'scaleY(0.1)', offset: 0.3 },
+      { transform: 'scaleY(0.1)', offset: 0.7 },
+      { transform: 'scaleY(1)' },
+    ];
+    // boşlanğiç holat: sahifa oçilganda hamma birdan köz qisib qöymasin
+    const oldingiBurchak = bandlar.map((_, i) => ((i * qadam + 180) % 360) - 180);
+
+    // Örtaga oldda kelgani ikkala közini yumib-oçadi, ortda kelgani bitta közini qisadi.
+    const kozlarniTekshir = () => {
+      for (let i = 0; i < n; i++) {
+        // -180..180: 0 — oldda örtada, ±180 — ortda örtada
+        const f = ((((i * qadam + burchak) % 360) + 540) % 360) - 180;
+        const avval = oldingiBurchak[i]!;
+        oldingiBurchak[i] = f;
+        const almashdi = f < 0 !== avval < 0;
+        const oldda = (Math.abs(f) < 4 && Math.abs(avval) >= 4) || (almashdi && Math.abs(f - avval) < 180 && Math.abs(avval) >= 4);
+        const ortda = almashdi && Math.abs(f - avval) > 180;
+        if (oldda) kozlar[i]!.forEach((k) => k.animate(yumuq, { duration: 650, easing: 'ease' }));
+        if (ortda) kozlar[i]![1]!.animate(yumuq, { duration: 450, easing: 'ease' });
+      }
+    };
+
+    const chiz = () => {
+      halqa.style.setProperty('--burchak', `${burchak}deg`);
+      kozlarniTekshir();
+      const old = ((Math.round(-burchak / qadam) % n) + n) % n;
+      if (old === oldingi) return;
+      bandlar[oldingi]?.classList.remove('old');
+      izohlar[oldingi]?.classList.remove('old');
+      bandlar[old]!.classList.add('old');
+      izohlar[old]!.classList.add('old');
+      oldingi = old;
+    };
+
+    const yurgiz = (t: number) => {
+      const dt = Math.min(t - vaqt, 50);
+      vaqt = t;
+      if (boshX === null) {
+        if (nishon !== null) {
+          burchak += (nishon - burchak) * Math.min(1, dt / 400);
+          if (Math.abs(nishon - burchak) < 0.1) {
+            burchak = nishon;
+            nishon = null;
+          }
+          chiz();
+        } else if (aylansin && !ustida && !fokusda) {
+          burchak -= dt * 0.009;
+          chiz();
+        }
+      }
+      kadr = requestAnimationFrame(yurgiz);
+    };
+
+    const aylanish = (yoq: boolean) => {
+      aylansin = yoq;
+      toxtat.classList.toggle('toxtagan', !yoq);
+      toxtat.setAttribute('aria-label', yoq ? 'Aylanişni töxtatiş' : 'Aylantiriş');
+    };
+
+    vitrina.classList.add('jonli');
+    boshqaruv.hidden = false;
+    chiz();
+
+    // Ekrandan çiqqanda hisoblamaymiz
+    new IntersectionObserver(([k]) => {
+      cancelAnimationFrame(kadr);
+      if (k!.isIntersecting) {
+        vaqt = performance.now();
+        kadr = requestAnimationFrame(yurgiz);
+      }
+    }).observe(vitrina);
+
+    boshqaruv.addEventListener('click', (e) => {
+      const tugma = (e.target as HTMLElement).closest('button');
+      if (!tugma) return;
+      if (tugma === toxtat) return aylanish(!aylansin);
+      aylanish(false);
+      nishon = (Math.round((nishon ?? burchak) / qadam) - Number(tugma.dataset.yon)) * qadam;
+    });
+
+    sahna.addEventListener('pointerenter', (e) => (ustida = e.pointerType === 'mouse'));
+    sahna.addEventListener('pointerleave', () => (ustida = false));
+
+    sahna.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      boshX = e.clientX;
+      boshBurchak = burchak;
+      surildi = false;
+      nishon = null;
+    });
+    sahna.addEventListener('pointermove', (e) => {
+      if (boshX === null) return;
+      const siljish = e.clientX - boshX;
+      // Kiçik qimirlaş bosiş hisoblanadi: havola işlayveradi
+      if (!surildi && Math.abs(siljish) < 8) return;
+      if (!surildi) sahna.setPointerCapture(e.pointerId);
+      surildi = true;
+      burchak = boshBurchak + siljish * 0.4;
+      chiz();
+    });
+    const qoyvor = () => {
+      if (boshX === null) return;
+      boshX = null;
+      if (surildi) {
+        aylanish(false);
+        nishon = Math.round(burchak / qadam) * qadam;
+      }
+    };
+    addEventListener('pointerup', qoyvor);
+    addEventListener('pointercancel', qoyvor);
+    sahna.addEventListener(
+      'click',
+      (e) => {
+        if (surildi) e.preventDefault();
+        surildi = false;
+      },
+      true,
+    );
+    sahna.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Klaviaturada orqadagi ilovaga ötilsa, u oldga keladi
+    halqa.addEventListener('focusin', (e) => {
+      const havola = e.target as HTMLElement;
+      if (!havola.matches(':focus-visible')) return;
+      fokusda = true;
+      const i = bandlar.indexOf(havola.parentElement!);
+      nishon = -i * qadam + 360 * Math.round((burchak + i * qadam) / 360);
+    });
+    halqa.addEventListener('focusout', () => (fokusda = false));
+  }
+</script>
+
+<style>
+  @property --burchak {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+  }
+
+  .vitrina {
+    /* --ry va --kent: hisoblangan juftlik, 9 ta ikonka heç bir burilişda ustma-ust tuşmaydi */
+    --ry: clamp(10rem, 8.25rem + 3vw, 10.25rem);
+    --kent: clamp(4.4rem, 2.6rem + 10vw, 8rem);
+    /* matn ustunidan kengroq: halqaga joy kerak */
+    width: min(96vw, 66rem);
+    margin: 1.5rem 0 0 calc(50% - min(48vw, 33rem));
+  }
+
+  .sahna {
+    position: relative;
+    container-type: inline-size;
+    height: calc(var(--ry) * 2 + var(--kent) * 1.15 + 1.5rem);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .sahna:active {
+    cursor: grabbing;
+  }
+
+  /* tokçaning soyasi */
+  .sahna::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 40%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.22), transparent);
+  }
+
+  .halqa {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+    animation: aylan 40s linear infinite;
+  }
+
+  .vitrina:not(.jonli) .sahna:hover .halqa,
+  .vitrina:not(.jonli) .sahna:focus-within .halqa {
+    animation-play-state: paused;
+  }
+
+  .jonli .halqa {
+    animation: none;
+  }
+
+  @keyframes aylan {
+    to {
+      --burchak: -360deg;
+    }
+  }
+
+  li {
+    --a: calc(var(--i) * 360deg / var(--n));
+    position: absolute;
+    width: var(--kent);
+    margin: calc(var(--kent) * -0.58) 0 0 calc(var(--kent) / -2);
+    /* yassi ellips: oldda pastda va yirik, ortda tepada va kiçik; z faqat qaysi biri ustda ekanini beradi */
+    --t: calc(var(--a) + var(--burchak));
+    transform: translate3d(
+        calc((50cqw - var(--kent) / 2 - 2px) * sin(var(--t))),
+        calc(var(--ry) * cos(var(--t))),
+        calc(40px * cos(var(--t)))
+      )
+      scale(calc(0.81 + 0.19 * cos(var(--t))));
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--matn);
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    /* orqadagilar xiraroq */
+    opacity: calc(0.62 + 0.38 * cos(var(--a) + var(--burchak)));
+  }
+
+  /* nom faqat oldingi va ikki yonidagida: orqadagilar ustma-ust çalkaşmasin */
+  .nom {
+    opacity: clamp(0, calc((cos(var(--a) + var(--burchak)) - 0.5) * 4), 1);
+  }
+
+  a:focus-visible {
+    outline: none;
+    opacity: 1;
+  }
+
+  a:focus-visible .belgi {
+    outline: 3px solid var(--havola);
+    outline-offset: 3px;
+  }
+
+  .belgi {
+    display: block;
+    width: 82%;
+    aspect-ratio: 1;
+    border-radius: 23.6%;
+    overflow: hidden;
+    box-shadow: 0 0.6rem 1.4rem color-mix(in srgb, var(--rang) 45%, transparent);
+  }
+
+  .belgi :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ikki nuqta — köz: ustiga borganda yumib-oçadi (aylanişdagisi skriptda) */
+  .belgi :global(circle[cy^='3']) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  a:hover .belgi :global(circle[cy^='3']),
+  a:focus-visible .belgi :global(circle[cy^='3']) {
+    animation: qis 0.65s ease 0.1s;
+  }
+
+  @keyframes qis {
+    50% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  /* hamma izoh bitta katakda turadi: matn almaşganda sahifa sakramaydi */
+  .izohlar {
+    display: none;
+    text-align: center;
+    color: var(--xira);
+    font-size: 0.95rem;
+  }
+
+  .jonli .izohlar {
+    display: grid;
+  }
+
+  .izohlar p {
+    grid-area: 1 / 1;
+    margin: 0.5rem 0;
+    visibility: hidden;
+  }
+
+  .izohlar p:global(.old) {
+    visibility: visible;
+  }
+
+  .boshqaruv {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .boshqaruv[hidden] {
+    display: none;
+  }
+
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--chiziq);
+    background: var(--karta);
+    color: var(--matn);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  /* uçala ikonka bir xil katakda va bir xil qalinlikda */
+  button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .chiziq,
+  .toliq {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .toliq {
+    fill: currentColor;
+  }
+
+  .yur,
+  .toxtagan .pauza {
+    display: none;
+  }
+
+  .toxtagan .yur {
+    display: block;
+  }
+
+  /* harakatni kamaytiriş yoqilgan bölsa, pastdagi oddiy röyxatning özi qoladi */
+  @media (prefers-reduced-motion: reduce) {
+    .vitrina {
+      display: none;
+    }
+  }
+</style>

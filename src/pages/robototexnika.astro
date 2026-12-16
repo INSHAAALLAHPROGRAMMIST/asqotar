@@ -1,0 +1,41 @@
+---
+import Asos from '../layouts/Asos.astro';
+
+const loyihalar = [
+  {
+    nom: 'Robot-maşina',
+    repo: 'robot-mashina',
+    matn: 'Telefondan Wi-Fi orqali boşqariladigan, tösiqni ultratovuş datçigi bilan körib töxtaydigan 4 motorli robot. Ikki variant: Arduino Uno + L293D va ESP32 + ZK-BM1, sxemalari bilan.',
+  },
+  {
+    nom: 'BMS köprigi',
+    repo: 'bms-ble-uart-koprik',
+    matn: 'ESP32 elektroskuter batareyasidan Bluetooth orqali maʼlumot olib, monitorga JBD formatida uzatadi.',
+  },
+  {
+    nom: '5 erkinlik darajali manipulyator',
+    repo: '5_DoF_Manipulator_Vis',
+    matn: 'Issiqxonada pomidor terişga möljallangan manipulyatorning töğri va teskari kinematikasi, 3D vizualizatsiya bilan. Ish davom etmoqda.',
+  },
+];
+---
+
+<Asos
+  sarlavha="Robototexnika loyihalari: robot-maşina, ESP32, manipulyator (robot mashina)"
+  tavsif="Sxema va kodi oçiq robototexnika loyihalari: telefondan boşqariladigan robot-maşina, ESP32 BMS köprigi, 5-DoF manipulyator."
+>
+  <h1>Robototexnika</h1>
+  <p class="kirish">Kodi va sxemalari oçiq amaliy loyihalar.</p>
+
+  {
+    loyihalar.map((l) => (
+      <section>
+        <h2>{l.nom}</h2>
+        <p>{l.matn}</p>
+        <p>
+          <a href={`https://github.com/INSHAAALLAHPROGRAMMIST/${l.repo}`}>{l.nom}: kod va qöllanma</a>
+        </p>
+      </section>
+    ))
+  }
+</Asos>

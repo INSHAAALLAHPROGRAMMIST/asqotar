@@ -1,0 +1,254 @@
+:root {
+  color-scheme: light dark;
+  --fon: #f7f7f9;
+  --karta: #ffffff;
+  --matn: #171a26;
+  --xira: #555b6e;
+  --chiziq: #dfe1e8;
+  --havola: #3b3fb0;
+  --rang: #151a2c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fon: #0f1220;
+    --karta: #181c2e;
+    --matn: #eef0f7;
+    --xira: #a9afc3;
+    --chiziq: #2a3047;
+    --havola: #aab4ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fon);
+  color: var(--matn);
+  font: 1rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Uzun repo manzillari tor ekrandan çiqib ketmasin */
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--havola);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 6vw, 2.6rem);
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+.otish {
+  position: absolute;
+  left: -999px;
+}
+
+.otish:focus {
+  left: 1rem;
+  top: 0.5rem;
+  background: var(--karta);
+  padding: 0.5rem 1rem;
+  z-index: 1;
+}
+
+.bosh,
+main,
+footer {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.bosh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--matn);
+  text-decoration: none;
+}
+
+.logo img {
+  border-radius: 23.6%;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: var(--matn);
+  text-decoration: none;
+  padding-block: 0.4rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  min-height: 70vh;
+  padding-top: 1rem;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--chiziq);
+  color: var(--xira);
+  font-size: 0.9rem;
+}
+
+.kirish {
+  color: var(--xira);
+  font-size: 1.1rem;
+  max-width: 38rem;
+  margin: 0;
+}
+
+.tokcha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.karta {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--karta);
+  border: 1px solid var(--chiziq);
+  border-radius: 1rem;
+}
+
+.karta:hover,
+.karta:focus-within {
+  border-color: var(--rang);
+}
+
+.karta img,
+.ikonka {
+  border-radius: 23.6%;
+  flex: none;
+}
+
+.karta h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.karta h3 a {
+  color: var(--matn);
+  text-decoration: none;
+}
+
+/* Butun karta bosiladi, havola esa bitta */
+.karta h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.karta p {
+  margin: 0.25rem 0 0;
+  color: var(--xira);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.ilova-bosh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.ilova-bosh > div {
+  flex: 1 1 16rem;
+}
+
+.yuklash {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.tugma {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--chiziq);
+  background: var(--karta);
+  color: var(--matn);
+  text-decoration: none;
+}
+
+.tugma small {
+  display: block;
+  opacity: 0.85;
+  font-size: 0.8rem;
+}
+
+.tugma.asosiy {
+  background: var(--rang);
+  border-color: var(--rang);
+  color: #fff;
+}
+
+.tugma:hover {
+  filter: brightness(1.1);
+}
+
+.malumot {
+  color: var(--xira);
+  font-size: 0.9rem;
+}
+
+.ogoh {
+  border-left: 4px solid var(--rang);
+  background: var(--karta);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+details {
+  border-bottom: 1px solid var(--chiziq);
+  padding-block: 0.6rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}

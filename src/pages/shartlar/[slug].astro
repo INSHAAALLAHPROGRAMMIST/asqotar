@@ -1,0 +1,80 @@
+---
+// Qisqaça foydalaniş şartlari; huquqiy kuçi repodagi litsenziya matnida.
+import Asos from '../../layouts/Asos.astro';
+import { ilovalar, type Ilova } from '../../data/ilovalar';
+import { EGA } from '../../lib/releaselar';
+
+export function getStaticPaths() {
+  return ilovalar.map((ilova) => ({ params: { slug: ilova.slug }, props: { ilova } }));
+}
+
+const { ilova } = Astro.props as { ilova: Ilova };
+const manba = `https://github.com/${EGA}/${ilova.repo}`;
+---
+
+<Asos
+  sarlavha={`${ilova.nom}: foydalaniş şartlari`}
+  tavsif={`${ilova.nom} ilovasidan foydalaniş şartlari qisqaça: nima mumkin, nima mumkin emas, javobgarlik va töliq litsenziya.`}
+  rang={ilova.rang}
+>
+  <h1>{ilova.nom}: foydalaniş şartlari</h1>
+  <p class="malumot">Oxirgi yangilaniş: <time datetime="2026-12-16">2026-12-16</time></p>
+  <p>
+    Bu qisqaça mazmun. Ilovani yuklab örnatsangiz, {ilova.gpl ? 'GPL-2.0' : 'loyiha'} litsenziyasiga rozi bölgan
+    bölasiz. Huquqiy kuçi GitHub’dagi inglizça matnda.
+  </p>
+
+  <h2>Nima mumkin</h2>
+  <ul>
+    <li>Ilovani bepul yuklab, örnatib işlatiş.</li>
+    <li>
+      Kodini körib, özgartirib tarqatiş: özgargan versiya ham {ilova.gpl ? 'GPL-2.0' : 'şu litsenziya'} ostida, kodi
+      bilan bölişi şart.
+    </li>
+  </ul>
+
+  <h2>{ilova.gpl ? 'Dasturçining iltimosi' : 'Nima mumkin emas'}</h2>
+  {
+    ilova.gpl && (
+      <p>
+        Bu litsenziya şarti emas: GPL-2.0 bergan huquqlaringizni çeklamaydi. Şunga qaramay, {ilova.nom} va uning kodini
+        quyidagilarda işlatmasligingizni iltimos qilamiz:
+      </p>
+    )
+  }
+  <ul>
+    <li>Qurol, mudofaa va harbiy sohada işlatiş.</li>
+    <li>Xato odam hayotiga xavf soladigan tizimlarda (tibbiy uskuna, transport boşqaruvi va şu kabi) işlatiş.</li>
+    <li>Spirtli içimlik, çöçqa göşti va boşqa harom oziq-ovqat biznesida işlatiş.</li>
+    <li>Fahş, qimor, giyohvandlik, bolalarga zarar, zöravonlik va nafrat tarğibiga xizmat qiliş.</li>
+    <li>Inson huquqlarini buzadigan yoki atrof-muhitga qonunga xilof zarar yetkazadigan işda qöllaş.</li>
+  </ul>
+
+  <h2>Bu ilovada bilib qöying</h2>
+  <ul>{ilova.shartlar.map((s) => <li>{s}</li>)}</ul>
+
+  <h2>Kafolat va javobgarlik</h2>
+  <p>
+    Ilova «borliğiça» beriladi, heç qanday kafolatsiz. Qonun yöl qöygan darajada muallif ilovadan foydalaniş oqibatidagi
+    zarar yoki maʼlumot yöqolişi uçun javobgar emas.
+  </p>
+
+  <h2>Töliq matn</h2>
+  <ul>
+    {
+      !ilova.gpl && (
+        <li>
+          <a href={`${manba}/blob/main/LICENSE-uz.md`}>Özbekça tuşuntirma (GitHub)</a>
+        </li>
+      )
+    }
+    <li>
+      <a href={`${manba}/blob/main/LICENSE`}>Litsenziyaning asl matni, inglizça (GitHub)</a>
+    </li>
+  </ul>
+
+  <p>
+    <a href={`/ilova/${ilova.slug}/`}>← {ilova.nom} sahifasi</a>
+    {ilova.maxfiylik && <> · <a href={`/maxfiylik/${ilova.slug}/`}>Maxfiylik siyosati</a></>}
+  </p>
+</Asos>

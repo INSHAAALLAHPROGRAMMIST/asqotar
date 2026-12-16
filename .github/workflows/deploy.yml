@@ -1,0 +1,37 @@
+name: Joylaş
+
+on:
+  push:
+    branches: [main]
+  # Ilovalarning yangi release'i saytga bir kun içida tuşadi
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joylash
+  cancel-in-progress: true
+
+jobs:
+  joylash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: github.event_name != 'schedule'
+        run: node scripts/indexnow.mjs

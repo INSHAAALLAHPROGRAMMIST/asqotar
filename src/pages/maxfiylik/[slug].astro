@@ -1,0 +1,61 @@
+---
+import Asos from '../../layouts/Asos.astro';
+import { ilovalar, type Ilova } from '../../data/ilovalar';
+import { EGA } from '../../lib/releaselar';
+
+export function getStaticPaths() {
+  return ilovalar
+    .filter((i) => i.maxfiylik)
+    .map((ilova) => ({ params: { slug: ilova.slug }, props: { ilova } }));
+}
+
+const { ilova } = Astro.props as { ilova: Ilova };
+const m = ilova.maxfiylik!;
+---
+
+<Asos
+  sarlavha={`${ilova.nom}: maxfiylik siyosati`}
+  tavsif={`${ilova.nom} qaysi maʼlumot va ruxsatlardan foydalanadi.`}
+  rang={ilova.rang}
+>
+  <h1>{ilova.nom}: maxfiylik siyosati</h1>
+  <p class="malumot">Oxirgi yangilaniş: <time datetime="2026-12-16">2026-12-16</time></p>
+
+  <h2>Internet va yuboriladigan maʼlumot</h2>
+  <p>{m.internet}</p>
+
+  <h2>Qayerda saqlanadi</h2>
+  <p>{m.saqlanadi}</p>
+  <p>{m.yigiladi ?? 'Ilovada reklama, analitika va kuzatuv vositalari yöq. Biz sizning maʼlumotingizni yiğmaymiz.'}</p>
+
+  <h2>Ruxsatlar</h2>
+  {
+    m.ruxsatlar.length > 0 ? (
+      <ul>
+        {m.ruxsatlar.map((r) => (
+          <li>
+            <strong>{r.nom}</strong>: {r.nega}.
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>Ilova foydalanuvçidan heç qanday ruxsat söramaydi.</p>
+    )
+  }
+
+  <h2>Maʼlumotni öçiriş</h2>
+  <p>
+    {
+      m.ochirish ?? (ilova.platforma === 'Android'
+        ? 'Ilovani telefondan öçirsangiz, uning içida saqlangan maʼlumot ham öçadi. Özingiz saqlagan yoki ulaşgan fayllar joyida qoladi.'
+        : 'Dasturning papkasini öçirsangiz, jurnal va zaxiralar yöqoladi. Zaxira kerak bölsa, avval köçirib oling.')
+    }
+  </p>
+
+  <h2>Aloqa</h2>
+  <p>
+    Savol bölsa, <a href={`https://github.com/${EGA}/${ilova.repo}/issues`}>GitHub’da murojaat yozing</a>. U yerdagi
+    yozuv hammaga körinadi, şaxsiy maʼlumotingizni yozmang.
+  </p>
+  <p><a href={`/ilova/${ilova.slug}/`}>← {ilova.nom} sahifasi</a> · <a href={`/shartlar/${ilova.slug}/`}>Foydalaniş şartlari</a></p>
+</Asos>
