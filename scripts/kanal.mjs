@@ -1,0 +1,170 @@
+// Asqotar Telegram kanaliga post yuboriş.
+//
+//   node scripts/kanal.mjs tekshir            bot va kanalni tekşiradi, heç narsa yubormaydi
+//   node scripts/kanal.mjs yubor fayl.html    fayldagi matnni kanalga yuboradi
+//   node scripts/kanal.mjs yubor fayl.html --quruq   yubormaydi, matnni körsatadi
+//   node scripts/kanal.mjs yubor fayl.html --rasm rasm.png   rasmli post (matn 1024 belgigaça)
+//   node scripts/kanal.mjs boy fayl.html [--quruq]   boy (rich) post: jadval, yoyiladigan bölimlar, rasm, tugma
+//   node scripts/kanal.mjs ochir 12              kanaldagi 12-postni öçiradi
+//   node scripts/kanal.mjs kanal-rasm rasm.png   kanal rasmini almaştiradi
+//   node scripts/kanal.mjs kanal-bio bio.txt     kanal tavsifini almaştiradi (255 belgigaça)
+//   Qö'şimça: --korik (rasmsiz postda havola körinişi yoqiq bölsin; odatda öçiq)
+//
+// Matn Telegram HTML'ida yoziladi (<b>, <i>, <a href="...">). Bot tokeni
+// TELEGRAM_BOT_TOKEN muhit özgaruvçisidan yoki ~/.asqotar-bot-token faylidan
+// olinadi. Token ekranga, jurnalga va havolaga heç qaçon chiqarilmaydi.
+
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+const KANAL = '@asqotar';
+const [, , amal, fayl, ...bayroqlar] = process.argv;
+
+function tokenOl() {
+  let t = process.env.TELEGRAM_BOT_TOKEN;
+  if (!t) {
+    try {
+      t = readFileSync(join(homedir(), '.asqotar-bot-token'), 'utf8');
+    } catch {
+      // fayl yöq
+    }
+  }
+  t = (t ?? '').replace(/^﻿/, '').trim();
+  if (!/^\d+:[\w-]{30,}$/.test(t)) {
+    console.error('Bot tokeni topilmadi yoki şakli notöğri (~/.asqotar-bot-token).');
+    process.exit(1);
+  }
+  return t;
+}
+
+async function api(token, usul, tana) {
+  let javob;
+  try {
+    const forma = tana instanceof FormData;
+    javob = await fetch(`https://api.telegram.org/bot${token}/${usul}`, {
+      method: 'POST',
+      headers: forma ? {} : { 'content-type': 'application/json' },
+      body: forma ? tana : JSON.stringify(tana ?? {}),
+    });
+  } catch {
+    throw new Error('Telegramga ulanib bölmadi');
+  }
+  const j = await javob.json().catch(() => null);
+  if (!j?.ok) throw new Error(j?.description ?? `HTTP ${javob.status}`);
+  return j.result;
+}
+
+async function tekshir() {
+  const token = tokenOl();
+  const men = await api(token, 'getMe');
+  console.log(`Bot: @${men.username}`);
+  const kanal = await api(token, 'getChat', { chat_id: KANAL });
+  console.log(`Kanal: ${kanal.title} (${KANAL}, ${kanal.type})`);
+  const a = await api(token, 'getChatMember', { chat_id: KANAL, user_id: men.id });
+  console.log(`Botning kanaldagi holati: ${a.status}`);
+  console.log(`Post yuborişga huquqi: ${a.can_post_messages ? 'bor' : 'YÖQ'}`);
+  console.log(`Kanal rasmi va tavsifini özgartiriş huquqi: ${a.can_change_info ? 'bor' : 'YÖQ'}`);
+}
+
+function rasmForma(yol) {
+  const forma = new FormData();
+  forma.set('photo', new Blob([readFileSync(yol)], { type: 'image/png' }), 'rasm.png');
+  return forma;
+}
+
+// Kanal rasmini almaştiradi (botda «Change channel info» huquqi kerak)
+async function kanalRasm() {
+  if (!fayl) throw new Error('Rasm faylini ayting: node scripts/kanal.mjs kanal-rasm rasm.png');
+  const forma = rasmForma(fayl);
+  forma.set('chat_id', KANAL);
+  await api(tokenOl(), 'setChatPhoto', forma);
+  console.log('Kanal rasmi yangilandi');
+}
+
+// Kanal tavsifini (bio) almaştiradi, 255 belgigaça
+async function kanalBio() {
+  if (!fayl) throw new Error('Tavsif faylini ayting: node scripts/kanal.mjs kanal-bio bio.txt');
+  const matn = readFileSync(fayl, 'utf8').replace(/^﻿/, '').trim();
+  if (!matn || matn.length > 255) throw new Error(`Tavsif 1–255 belgi bölişi kerak (hozir ${matn.length})`);
+  await api(tokenOl(), 'setChatDescription', { chat_id: KANAL, description: matn });
+  console.log('Kanal tavsifi yangilandi');
+}
+
+async function yubor() {
+  if (!fayl) {
+    console.error('Matn faylini ayting: node scripts/kanal.mjs yubor fayl.html');
+    process.exit(1);
+  }
+  const matn = readFileSync(fayl, 'utf8').replace(/^﻿/, '').trim();
+  if (!matn) throw new Error('Fayl böʻş');
+  if (matn.length > 4096) throw new Error(`Matn uzun: ${matn.length} belgi (çegara 4096)`);
+  if (bayroqlar.includes('--quruq')) {
+    console.log(matn);
+    console.log(`\n(${matn.length} belgi, yuborilmadi)`);
+    return;
+  }
+  const token = tokenOl();
+  const rasmYoli = bayroqlar.includes('--rasm') ? bayroqlar[bayroqlar.indexOf('--rasm') + 1] : null;
+  let xabar;
+  if (rasmYoli) {
+    if (matn.length > 1024) throw new Error(`Rasmli postning matni 1024 belgidan oşmasin (hozir ${matn.length})`);
+    const forma = rasmForma(rasmYoli);
+    forma.set('chat_id', KANAL);
+    forma.set('caption', matn);
+    forma.set('parse_mode', 'HTML');
+    xabar = await api(token, 'sendPhoto', forma);
+  } else {
+    xabar = await api(token, 'sendMessage', {
+      chat_id: KANAL,
+      text: matn,
+      parse_mode: 'HTML',
+      link_preview_options: { is_disabled: !bayroqlar.includes('--korik') },
+    });
+  }
+  console.log(`Yuborildi: https://t.me/${KANAL.slice(1)}/${xabar.message_id}`);
+}
+
+// Boy (rich) post: sarlavha, jadval, yoyiladigan bölimlar, rasmlar va tugmalar bilan.
+// Bot API 10.1+, sendRichMessage; çegara: 32768 belgi, 500 blok, 50 media.
+async function boy() {
+  if (!fayl) throw new Error('Matn faylini ayting: node scripts/kanal.mjs boy fayl.html');
+  const matn = readFileSync(fayl, 'utf8').replace(/^﻿/, '').trim();
+  const media = (matn.match(/<(img|video|audio)\b/g) ?? []).length;
+  const bloklar = (matn.match(/<(p|h[1-6]|li|tr|details|table|ul|ol|blockquote|figure|hr|footer|img)\b/g) ?? []).length;
+  if (matn.length > 32768) throw new Error(`Matn uzun: ${matn.length} belgi (çegara 32768)`);
+  if (media > 50) throw new Error(`Media köp: ${media} (çegara 50)`);
+  if (bloklar > 500) throw new Error(`Bloklar köp: ${bloklar} (çegara 500)`);
+  if (bayroqlar.includes('--quruq')) {
+    console.log(`${matn.length} belgi, ${media} media, taxminan ${bloklar} blok; yuborilmadi`);
+    return;
+  }
+  const xabar = await api(tokenOl(), 'sendRichMessage', {
+    chat_id: KANAL,
+    rich_message: { html: matn },
+  });
+  console.log(`Yuborildi: https://t.me/${KANAL.slice(1)}/${xabar.message_id}`);
+}
+
+// Kanaldagi postni öçiradi: node scripts/kanal.mjs ochir 12
+async function ochir() {
+  if (!/^\d+$/.test(fayl ?? '')) throw new Error('Post raqamini ayting: node scripts/kanal.mjs ochir 12');
+  await api(tokenOl(), 'deleteMessage', { chat_id: KANAL, message_id: Number(fayl) });
+  console.log(`Post ${fayl} öçirildi`);
+}
+
+try {
+  if (amal === 'tekshir') await tekshir();
+  else if (amal === 'boy') await boy();
+  else if (amal === 'ochir') await ochir();
+  else if (amal === 'yubor') await yubor();
+  else if (amal === 'kanal-rasm') await kanalRasm();
+  else if (amal === 'kanal-bio') await kanalBio();
+  else {
+    console.error('Amal: tekshir, yubor, boy, ochir, kanal-rasm yoki kanal-bio');
+    process.exit(1);
+  }
+} catch (x) {
+  console.error('Xato:', x.message);
+  process.exit(1);
+}

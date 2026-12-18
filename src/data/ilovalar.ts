@@ -121,7 +121,7 @@ export const ilovalar: Ilova[] = [
     platforma: 'Android',
     sarlavha: 'Sinov: internetsiz test ilovasi (offlayn test yeçiş)',
     tavsif:
-      'Öqituvçi va öquvçilar uçun internetsiz test ilovasi: Word va Excel’dan savol yuklaş, mashq va imtihon rejimi, 5 ballik baho.',
+      'Öqituvçi va öquvçilar uçun internetsiz test ilovasi: Word va Excel’dan savol yuklaş, maşq va imtihon rejimi, 5 ballik baho.',
     qisqa: 'Word yoki Excel’dagi savollardan test tuzadi va baholaydi.',
     eskiImlo: "Sinov — internetsiz test yechish va test tuzish ilovasi, o‘qituvchi va o‘quvchilar uchun bepul.",
     shartlar: [
@@ -133,7 +133,7 @@ export const ilovalar: Ilova[] = [
     talab: 'Android 8.0 va undan yangi',
     imkoniyatlar: [
       'Bitta yoki bir neça javob, yozma javob, tartiblaş, moslaştiriş',
-      'Mashq va imtihon rejimlari, umumiy vaqt, ekran rasmini taqiqlaş',
+      'Maşq va imtihon rejimlari, umumiy vaqt, ekran rasmini taqiqlaş',
       'Savollarni Word (.docx), Excel (.xlsx), CSV yoki oddiy matndan yuklaş',
       '5 ballik baho, natijalar tarixi, köp xato qilingan savollar',
       'Test varaqasini javoblar kaliti bilan PDF qiliş',
@@ -187,7 +187,7 @@ export const ilovalar: Ilova[] = [
       'Nusxalar tarixi, emoji, şifrlangan parollar ombori',
     ],
     chegaralar: [
-      'Ovozli APK katta, telefonda jami qariyb 450 MB joy oladi va hali telefonda sinalmagan',
+      'Ovozli APK katta, telefonda jami qariyb 450 MB joy oladi',
       'Tezkor maketga könikiş uçun bir neça hafta kerak böladi',
     ],
     mualliflik:
