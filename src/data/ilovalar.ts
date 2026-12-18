@@ -67,8 +67,8 @@ export const ilovalar: Ilova[] = [
     platforma: 'Android',
     sarlavha: 'PDF Körgiç: offlayn PDF öquvçi (PDF ko’rgich)',
     tavsif:
-      'Android uçun reklamasiz, internetsiz PDF körgiç: matn va rasm nusxalaş, qidiriş, OCR, jadval va Markdown fayllar.',
-    qisqa: 'PDF oçadi, matn va rasmni nusxalaydi, skanerlangan sahifani taniydi.',
+      'Android uçun reklamasiz, internetsiz PDF körgiç va asboblar: nusxalaş, OCR, skaner, birlaştiriş, böliş, siqiş, parol.',
+    qisqa: 'PDF oçadi, nusxalaydi, skanerlaydi, birlaştiradi va siqadi. Internetsiz.',
     eskiImlo: "PDF ko‘rgich — Android uchun bepul, reklamasiz va internetsiz ishlaydigan PDF o‘qish dasturi.",
     shartlar: [
       "Öqişga va ulaşişga haqqingiz bor hujjatlar bilan işlating: mualliflik huquqi uçun javobgarlik sizda.",
@@ -84,10 +84,17 @@ export const ilovalar: Ilova[] = [
       'CSV, XLSX, ODS jadvallari, Markdown va matn fayllari',
       'Matnni belgilaş, qalam bilan çizma, sahifani aylantiriş va öçiriş; asl fayl özgarmaydi',
       'Taqdimot rejimi va ulaşiş tugmasi',
+      'Asboblar (17 ta): birlaştiriş, böliş va ajratiş, sahifalar tartibi, qirqiş, siqiş, parol, imzo, suv belgisi, sahifa raqami, matn va eslatma, qoraytiriş, soliştiriş, tuzatiş',
+      'Skaner: ilova içidagi kamera yoki rasmdan PDF, hujjat burçaklarini avtomatik topiş; rasmlardan PDF va PDF’dan rasm',
+      'HTML, CSV va XLSX faylni PDF qiliş',
+      'Toza körinişi va Toza nusxa: soyali va notekis yoritilgan skaner suratini tekislab, kulrang yoki qora-oq qiladi',
+      'Kunduz va tun ranglari; oçilgan fayllar plitalar bölib körinadi',
     ],
     chegaralar: [
-      'PDF içidagi mavjud matn va rasmni özgartirib bölmaydi',
+      'PDF içidagi mavjud matn va rasmni tahrirlab bölmaydi (yangi matn va eslatma qöşiladi)',
       'OCR sekin (sahifasiga 5–30 soniya), aniqligi surat sifatiga boğliq',
+      'Asboblar yangi: hozirça faqat muallifning telefonida sinalgan',
+      'Toza nusxa tajribaviy: rasm va diagramma qora-oq rejimda buzilişi mumkin',
       'Hozirça sinov versiyasi',
     ],
     release: {
@@ -103,7 +110,7 @@ export const ilovalar: Ilova[] = [
         'Ilovada internet ruxsati yöq: u hujjatlaringizni heç qayerga yubora olmaydi. PDF içidagi havolani bossangiz, u brauzerda oçiladi.',
       saqlanadi:
         'Oçilgan fayllar röyxati va sozlamalar faqat telefoningizda turadi. Akkaunt, reklama va kuzatuv yöq.',
-      ruxsatlar: [],
+      ruxsatlar: [{ nom: 'Kamera (CAMERA)', nega: 'faqat Skaner uçun hujjatni suratga oliş; surat telefoningizda qoladi' }],
     },
     savollar: [
       {
@@ -456,6 +463,60 @@ export const ilovalar: Ilova[] = [
       {
         savol: 'Muqova LibreOffice’ni özgartiradimi?',
         javob: 'Yöq. LibreOffice kodiga tegilmaydi: Muqova uning hujjat oynalarini bitta oynaga yiğib, tablar bilan boşqaradi.',
+      },
+    ],
+  },
+  {
+    slug: 'md-korgich',
+    nom: 'MD Körgiç',
+    rang: '#7A4A36',
+    platforma: 'Windows',
+    sarlavha: 'MD Körgiç: Markdown (.md) fayllarni çiroyli körinişda oçiş',
+    tavsif:
+      'Windows uçun reklamasiz dastur: .md faylni jadval, kod va mundarija bilan çiroyli körsatadi. Fayl özgarsa, oyna özi yangilanadi.',
+    qisqa: '.md fayllarni çiroyli oçadi; fayl özgarsa, özi yangilanadi.',
+    eskiImlo: 'MD Körgiç — .md (Markdown) fayllarni chiroyli ochadigan bepul Windows dasturi.',
+    shartlar: [
+      'Dastlabki versiya: kutilmagan xato bölişi mumkin.',
+      'Dastur faylni faqat öqiydi: hujjatingizni özgartirmaydi va saqlamaydi.',
+    ],
+    repo: 'md-korgich',
+    karuseldaEmas: true,
+    talab: 'Windows 10 (Windows 11’da sinalmagan)',
+    imkoniyatlar: [
+      'Jadval, kod (til böyiça rangli), vazifa röyxati, izoh va iqtibos',
+      'Mundarija paneli: sarlavhalar böyiça ötiş (Ctrl+B)',
+      'Fayl özgarsa, oyna özi yangilanadi va sahifadagi joyingiz saqlanadi',
+      'Yoruğ va qoronği mavzu (Ctrl+D)',
+      'Fayl oynaga tortib taşlanadi yoki öng tugma menyusidagi «Birga oçiş» röyxatidan oçiladi',
+    ],
+    chegaralar: [
+      'Faqat körsatadi: faylni tahrirlay olmaydi',
+      'Formulalar (LaTeX) va sxemalar (Mermaid) körsatilmaydi',
+      'Windows 11’da va 32 bitli Windows’da sinalmagan',
+      'EXE raqamli imzolanmagan',
+    ],
+    release: {
+      teg: /^v\d/,
+      fayllar: [
+        { namuna: /^MdKorgich\.exe$/, yorliq: 'MD Körgiçni yuklab oliş', izoh: 'bitta EXE; birinçi işga tuşişda örnatişni taklif qiladi' },
+        { namuna: /^MdKorgich\.exe\.sha256$/, yorliq: 'SHA-256', izoh: 'butunligini tekşiriş' },
+      ],
+    },
+    maxfiylik: {
+      internet:
+        'MD Körgiç internetga ulanmaydi va heç narsa yubormaydi. Hujjatdagi havolani bossangiz, u brauzerda oçiladi.',
+      saqlanadi: 'Mavzu va mundarija tanlovi kompyuteringizdagi %LOCALAPPDATA%\\MdKorgich papkasida turadi.',
+      ochirish:
+        'Örnatilgan dastur Windows sozlamalaridan öçiriladi. %LOCALAPPDATA%\\MdKorgich papkasi qoladi: kerak bölmasa, uni qölda öçiring.',
+      ruxsatlar: [],
+    },
+    savollar: [
+      smartScreen,
+      {
+        savol: '.md fayl ikki marta bosilganda MD Körgiçda oçilişi uçun nima qilişim kerak?',
+        javob:
+          'Faylni öng tugma bilan bosing, «Birga oçiş» → «Boşqa ilovani tanlaş» → «MD Körgiç», keyin «Doim» katakçasini yoqing. Windows buni dasturning özi belgilaşiga yöl qöymaydi.',
       },
     ],
   },

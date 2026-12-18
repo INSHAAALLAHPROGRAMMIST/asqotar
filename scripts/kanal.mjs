@@ -8,6 +8,11 @@
 //   node scripts/kanal.mjs ochir 12              kanaldagi 12-postni öçiradi
 //   node scripts/kanal.mjs kanal-rasm rasm.png   kanal rasmini almaştiradi
 //   node scripts/kanal.mjs kanal-bio bio.txt     kanal tavsifini almaştiradi (255 belgigaça)
+//   node scripts/kanal.mjs guruh-tekshir        muhokama guruhini va botning huquqlarini körsatadi
+//   node scripts/kanal.mjs guruh-rasm rasm.png   muhokama guruhi rasmini almaştiradi
+//   node scripts/kanal.mjs guruh-bio bio.txt     muhokama guruhi tavsifini almaştiradi (255 belgigaça)
+//   node scripts/kanal.mjs bot-rasm rasm.png     botning özining rasmini almaştiradi
+//   node scripts/kanal.mjs bot-bio qisqa.txt uzun.txt   botning qisqa (120) va uzun (512) tavsifini almaştiradi
 //   Qö'şimça: --korik (rasmsiz postda havola körinişi yoqiq bölsin; odatda öçiq)
 //
 // Matn Telegram HTML'ida yoziladi (<b>, <i>, <a href="...">). Bot tokeni
@@ -91,6 +96,68 @@ async function kanalBio() {
   console.log('Kanal tavsifi yangilandi');
 }
 
+// Kanalga ulangan muhokama guruhining raqamini topadi
+async function guruhOl(token) {
+  const kanal = await api(token, 'getChat', { chat_id: KANAL });
+  if (!kanal.linked_chat_id) throw new Error('Kanalga muhokama guruhi ulanmagan');
+  return kanal.linked_chat_id;
+}
+
+async function guruhTekshir() {
+  const token = tokenOl();
+  const id = await guruhOl(token);
+  const g = await api(token, 'getChat', { chat_id: id });
+  console.log(`Guruh: ${g.title} (${g.type}${g.username ? ', @' + g.username : ', yopiq'})`);
+  const men = await api(token, 'getMe');
+  const a = await api(token, 'getChatMember', { chat_id: id, user_id: men.id });
+  console.log(`Botning guruhdagi holati: ${a.status}`);
+  console.log(`Guruh rasmi va tavsifini özgartiriş huquqi: ${a.can_change_info ? 'bor' : 'YÖQ'}`);
+  console.log(`Tavsif hozir: ${g.description ? g.description : '(böş)'}`);
+}
+
+async function guruhRasm() {
+  if (!fayl) throw new Error('Rasm faylini ayting: node scripts/kanal.mjs guruh-rasm rasm.png');
+  const token = tokenOl();
+  const forma = rasmForma(fayl);
+  forma.set('chat_id', String(await guruhOl(token)));
+  await api(token, 'setChatPhoto', forma);
+  console.log('Guruh rasmi yangilandi');
+}
+
+async function guruhBio() {
+  if (!fayl) throw new Error('Tavsif faylini ayting: node scripts/kanal.mjs guruh-bio bio.txt');
+  const matn = readFileSync(fayl, 'utf8').replace(/^﻿/, '').trim();
+  if (!matn || matn.length > 255) throw new Error(`Tavsif 1–255 belgi bölişi kerak (hozir ${matn.length})`);
+  const token = tokenOl();
+  await api(token, 'setChatDescription', { chat_id: await guruhOl(token), description: matn });
+  console.log('Guruh tavsifi yangilandi');
+}
+
+// Botning özining profil rasmi (Bot API 9.4: setMyProfilePhoto)
+async function botRasm() {
+  if (!fayl) throw new Error('Rasm faylini ayting: node scripts/kanal.mjs bot-rasm rasm.png');
+  const forma = rasmForma(fayl);
+  forma.set('photo', JSON.stringify({ type: 'static', photo: 'attach://rasm' }));
+  forma.set('rasm', new Blob([readFileSync(fayl)], { type: 'image/png' }), 'rasm.png');
+  await api(tokenOl(), 'setMyProfilePhoto', forma);
+  console.log('Botning rasmi yangilandi');
+}
+
+// Botning qisqa (120) va uzun (512) tavsifi
+async function botBio() {
+  const uzun = bayroqlar[0];
+  if (!fayl || !uzun) throw new Error('Ikki fayl kerak: node scripts/kanal.mjs bot-bio qisqa.txt uzun.txt');
+  const o = (y) => readFileSync(y, 'utf8').replace(/^﻿/, '').trim();
+  const qisqa = o(fayl);
+  const katta = o(uzun);
+  if (!qisqa || qisqa.length > 120) throw new Error(`Qisqa tavsif 1–120 belgi (hozir ${qisqa.length})`);
+  if (!katta || katta.length > 512) throw new Error(`Uzun tavsif 1–512 belgi (hozir ${katta.length})`);
+  const token = tokenOl();
+  await api(token, 'setMyShortDescription', { short_description: qisqa });
+  await api(token, 'setMyDescription', { description: katta });
+  console.log('Botning tavsiflari yangilandi');
+}
+
 async function yubor() {
   if (!fayl) {
     console.error('Matn faylini ayting: node scripts/kanal.mjs yubor fayl.html');
@@ -160,8 +227,13 @@ try {
   else if (amal === 'yubor') await yubor();
   else if (amal === 'kanal-rasm') await kanalRasm();
   else if (amal === 'kanal-bio') await kanalBio();
+  else if (amal === 'guruh-tekshir') await guruhTekshir();
+  else if (amal === 'guruh-rasm') await guruhRasm();
+  else if (amal === 'guruh-bio') await guruhBio();
+  else if (amal === 'bot-rasm') await botRasm();
+  else if (amal === 'bot-bio') await botBio();
   else {
-    console.error('Amal: tekshir, yubor, boy, ochir, kanal-rasm yoki kanal-bio');
+    console.error('Amal: tekshir, yubor, boy, ochir, kanal-rasm, kanal-bio, guruh-tekshir, guruh-rasm, guruh-bio, bot-rasm yoki bot-bio');
     process.exit(1);
   }
 } catch (x) {
