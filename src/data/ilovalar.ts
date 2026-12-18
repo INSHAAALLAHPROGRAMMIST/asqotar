@@ -473,7 +473,7 @@ export const ilovalar: Ilova[] = [
     platforma: 'Windows',
     sarlavha: 'MD Körgiç: Markdown (.md) fayllarni çiroyli körinişda oçiş',
     tavsif:
-      'Windows uçun reklamasiz dastur: .md faylni jadval, kod va mundarija bilan çiroyli körsatadi. Fayl özgarsa, oyna özi yangilanadi.',
+      'Windows uçun reklamasiz dastur: .md faylni jadval, kod, formula, sxema va mundarija bilan çiroyli körsatadi. Fayl özgarsa, oyna özi yangilanadi.',
     qisqa: '.md fayllarni çiroyli oçadi; fayl özgarsa, özi yangilanadi.',
     eskiImlo: 'MD Körgiç — .md (Markdown) fayllarni chiroyli ochadigan bepul Windows dasturi.',
     shartlar: [
@@ -485,14 +485,14 @@ export const ilovalar: Ilova[] = [
     talab: 'Windows 10 (Windows 11’da sinalmagan)',
     imkoniyatlar: [
       'Jadval, kod (til böyiça rangli), vazifa röyxati, izoh va iqtibos',
+      'Formulalar (LaTeX, $...$ va $$...$$) va Mermaid sxemalari: internetsiz çiziladi',
       'Mundarija paneli: sarlavhalar böyiça ötiş (Ctrl+B)',
       'Fayl özgarsa, oyna özi yangilanadi va sahifadagi joyingiz saqlanadi',
       'Yoruğ va qoronği mavzu (Ctrl+D)',
-      'Fayl oynaga tortib taşlanadi yoki öng tugma menyusidagi «Birga oçiş» röyxatidan oçiladi',
+      'Fayl oynaga tortib taşlanadi yoki faylni öng tugma bilan bosib «Birga oçiş» → «MD Körgiç» orqali oçiladi',
     ],
     chegaralar: [
       'Faqat körsatadi: faylni tahrirlay olmaydi',
-      'Formulalar (LaTeX) va sxemalar (Mermaid) körsatilmaydi',
       'Windows 11’da va 32 bitli Windows’da sinalmagan',
       'EXE raqamli imzolanmagan',
     ],
