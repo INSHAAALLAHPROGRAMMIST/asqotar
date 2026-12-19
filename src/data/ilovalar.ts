@@ -192,8 +192,10 @@ export const ilovalar: Ilova[] = [
       'Ovozli kiritiş: «Ovozli APK»da model içida keladi, kiçik APK’ga alohida qöşiladi',
       'Kirill, yangi alifbo va eski imlo orasida almaştiriş',
       'Nusxalar tarixi, emoji, şifrlangan parollar ombori',
+      'Bufer maxfiyroq: PIN maydonida taklif yöq; qadalmagan nusxalar 1/6/12/24 soatdan keyin öçadi (standart 24 soat); 4–8 xonali SMS kodlari va karta raqamlari buferga qöşilmaydi',
     ],
     chegaralar: [
+      'Bufer himoyasi testlardan ötgan, telefonda hali sinalmagan',
       'Ovozli APK katta, telefonda jami qariyb 450 MB joy oladi',
       'Tezkor maketga könikiş uçun bir neça hafta kerak böladi',
     ],
@@ -345,6 +347,7 @@ export const ilovalar: Ilova[] = [
       'Avtoyuklanişni öçirib-yoqiş',
       'Eskirgan reestr yozuvlarini zaxira olib öçiriş va tiklaş',
       'Örnatilgan dasturlar röyxati',
+      'Havola papkalarga (junction, symlink) kirmaydi: ularning ortidagi fayllar öçmaydi, har öçiriş oldidan manzil qayta tekşiriladi',
     ],
     chegaralar: [
       'Reestrni tozalaş kompyuterni tezlaştirmaydi',
@@ -487,8 +490,10 @@ export const ilovalar: Ilova[] = [
       'Jadval, kod (til böyiça rangli), vazifa röyxati, izoh va iqtibos',
       'Formulalar (LaTeX, $...$ va $$...$$) va Mermaid sxemalari: internetsiz çiziladi',
       'Mundarija paneli: sarlavhalar böyiça ötiş (Ctrl+B)',
+      'Matn böyiça qidiruv (Ctrl+F): barça moslik belgilanadi, Enter va F3 bilan keyingisiga ötiladi',
       'Fayl özgarsa, oyna özi yangilanadi va sahifadagi joyingiz saqlanadi',
       'Yoruğ va qoronği mavzu (Ctrl+D)',
+      'Hujjat papkasidagi rasmlar (svg animatsiyasi bilan) hujjatning özida körsatiladi',
       'Fayl oynaga tortib taşlanadi yoki faylni öng tugma bilan bosib «Birga oçiş» → «MD Körgiç» orqali oçiladi',
     ],
     chegaralar: [
@@ -505,7 +510,7 @@ export const ilovalar: Ilova[] = [
     },
     maxfiylik: {
       internet:
-        'MD Körgiç internetga ulanmaydi va heç narsa yubormaydi. Hujjatdagi havolani bossangiz, u brauzerda oçiladi.',
+        'MD Körgiçning özi internetga ulanmaydi va heç narsa yubormaydi. Faqat hujjatda http yoki https manzilli rasm bölsa, uni körsatiş uçun şu manzilga so\'rov ketadi. Hujjatdagi havolani bossangiz, u brauzerda oçiladi.',
       saqlanadi: 'Mavzu va mundarija tanlovi kompyuteringizdagi %LOCALAPPDATA%\\MdKorgich papkasida turadi.',
       ochirish:
         'Örnatilgan dastur Windows sozlamalaridan öçiriladi. %LOCALAPPDATA%\\MdKorgich papkasi qoladi: kerak bölmasa, uni qölda öçiring.',
