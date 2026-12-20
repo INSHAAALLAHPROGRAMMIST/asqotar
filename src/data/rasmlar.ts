@@ -1,5 +1,9 @@
 // Ilova sahifasidagi ekran rasmlari (public/skrin). Android rasmlari CI emulyatoridan olingan.
 export const rasmlar: Record<string, { fayl: string; alt: string; en: number; boy: number }[]> = {
+  'pdf-korgich': [
+    { fayl: 'pdf-korgich-1.webp', alt: 'PDF Körgiç: asboblar (sahifalar va rasm bilan)', en: 400, boy: 811 },
+    { fayl: 'pdf-korgich-2.webp', alt: 'PDF Körgiç: belgi va yozuv asboblari', en: 400, boy: 811 },
+  ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
   ],
