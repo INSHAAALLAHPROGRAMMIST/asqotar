@@ -20,7 +20,7 @@ const manba = `https://github.com/${EGA}/${ilova.repo}`;
   <h1>{ilova.nom}: foydalaniş şartlari</h1>
   <p class="malumot">Oxirgi yangilaniş: <time datetime="2026-12-16">2026-12-16</time></p>
   <p>
-    Bu qisqaça mazmun. Ilovani yuklab örnatsangiz, {ilova.gpl ? 'GPL-2.0' : 'loyiha'} litsenziyasiga rozi bölgan
+    Bu qisqaça mazmun. Ilovani yuklab örnatsangiz, {ilova.gpl ? 'GPL-2.0 (yoki keyingi versiya)' : 'loyiha'} litsenziyasiga rozi bölgan
     bölasiz. Huquqiy kuçi GitHub’dagi inglizça matnda.
   </p>
 
@@ -28,7 +28,7 @@ const manba = `https://github.com/${EGA}/${ilova.repo}`;
   <ul>
     <li>Ilovani bepul yuklab, örnatib işlatiş.</li>
     <li>
-      Kodini körib, özgartirib tarqatiş: özgargan versiya ham {ilova.gpl ? 'GPL-2.0' : 'şu litsenziya'} ostida, kodi
+      Kodini körib, özgartirib tarqatiş: özgargan versiya ham {ilova.gpl ? 'GPL-2.0 (yoki keyingi versiya)' : 'şu litsenziya'} ostida, kodi
       bilan bölişi şart.
     </li>
   </ul>
@@ -37,7 +37,7 @@ const manba = `https://github.com/${EGA}/${ilova.repo}`;
   {
     ilova.gpl && (
       <p>
-        Bu litsenziya şarti emas: GPL-2.0 bergan huquqlaringizni çeklamaydi. Şunga qaramay, {ilova.nom} va uning kodini
+        Bu litsenziya şarti emas: GPL bergan huquqlaringizni çeklamaydi. Şunga qaramay, {ilova.nom} va uning kodini
         quyidagilarda işlatmasligingizni iltimos qilamiz:
       </p>
     )

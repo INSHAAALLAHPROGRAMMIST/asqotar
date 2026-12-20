@@ -23,7 +23,7 @@ export interface Ilova {
   eskiImlo: string;
   /** Şartlar sahifasidagi şu ilovaga xos bandlar */
   shartlar: string[];
-  /** Davra: Telegram kodi asosida, litsenziyasi GPL-2.0 */
+  /** Davra: Telegram kodi asosida, litsenziyasi GPL-2.0 yoki keyingi versiya */
   gpl?: boolean;
   repo: string;
   talab: string;
@@ -541,6 +541,7 @@ export const ilovalar: Ilova[] = [
       "Yaqinlaringiz haqidagi maʼlumot va suratlarni ularning roziligini hisobga olib saqlang va ulaşing.",
     ],
     gpl: true,
+    mualliflik: 'Asosi: Telegram for Android 13.4.4. Kod GPL-2.0 yoki keyingi versiya ostida.',
     repo: 'davra',
     talab: 'Android 6.0 va undan yangi, 64 bitli telefon',
     imkoniyatlar: [
