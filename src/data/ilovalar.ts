@@ -83,11 +83,11 @@ export const ilovalar: Ilova[] = [
     imkoniyatlar: [
       'PDF, parolli fayllar ham; matn tanlaş, qidiriş, mundarija, qoronği rejim',
       'Sahifadagi rasmni asl ölçamida nusxalaş yoki ulaşiş',
-      'Skanerlangan sahifadagi matnni internetsiz taniş (OCR): özbek lotin va kirill, rus, ingliz',
+      'Skanerlangan sahifadagi matnni internetsiz taniş (OCR): özbek eski lotin, kirill va yangi alifbo (ö ğ ş ç), rus, ingliz; tanilgan matnni yangi alifboga ögirib ulaşiş',
       'CSV, XLSX, ODS jadvallari, Markdown va matn fayllari',
       'Matnni belgilaş, qalam bilan çizma, sahifani aylantiriş va öçiriş; asl fayl özgarmaydi',
       'Taqdimot rejimi va ulaşiş tugmasi',
-      'Asboblar (17 ta): birlaştiriş, böliş va ajratiş, sahifalar tartibi, qirqiş, siqiş, parol, imzo, suv belgisi, sahifa raqami, matn va eslatma, qoraytiriş, soliştiriş, tuzatiş',
+      'Asboblar (17 ta): birlaştiriş, böliş va ajratiş, sahifalar tartibi, qirqiş, siqiş, parol (AES-128 yoki AES-256), imzo, suv belgisi, sahifa raqami, matn va eslatma, qoraytiriş (yaşirin maʼlumotlari bilan), soliştiriş, tuzatiş',
       'Skaner: ilova içidagi kamera yoki rasmdan PDF, hujjat burçaklarini avtomatik topiş; rasmlardan PDF va PDF’dan rasm',
       'HTML, CSV va XLSX faylni PDF qiliş',
       'Toza körinişi va Toza nusxa: soyali va notekis yoritilgan skaner suratini tekislab, kulrang yoki qora-oq qiladi',
@@ -95,6 +95,8 @@ export const ilovalar: Ilova[] = [
     ],
     chegaralar: [
       'PDF içidagi mavjud matn va rasmni tahrirlab bölmaydi (yangi matn va eslatma qöşiladi)',
+      'Yangi alifbo OCR’i ozarbayjon tili modeliga tayanadi: özbekça matnda aniqligi ölçanmagan',
+      'Qoraytiriş biriktirilgan fayllarni tozalamaydi: ilova bu haqda ogohlantiradi',
       'OCR sekin (sahifasiga 5–30 soniya), aniqligi surat sifatiga boğliq',
       'Asboblar yangi: hozirça faqat muallifning telefonida sinalgan',
       'Toza nusxa tajribaviy: rasm va diagramma qora-oq rejimda buzilişi mumkin',

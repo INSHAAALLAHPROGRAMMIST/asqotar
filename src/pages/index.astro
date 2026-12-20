@@ -2,6 +2,11 @@
 import Asos from '../layouts/Asos.astro';
 import Vitrina from '../components/Vitrina.astro';
 import { ilovalar } from '../data/ilovalar';
+import { oxirgiVersiya } from '../lib/releaselar';
+
+const versiyalar = new Map(
+  await Promise.all(ilovalar.map(async (i) => [i.slug, await oxirgiVersiya(i)] as const)),
+);
 
 const guruhlar = [
   { nom: 'Android', royxat: ilovalar.filter((i) => i.platforma === 'Android') },
@@ -58,6 +63,12 @@ const belgi = [
                       <a href={`/ilova/${i.slug}/`}>{i.nom}</a>
                     </h3>
                     <p>{i.qisqa}</p>
+                    {versiyalar.get(i.slug) && (
+                      <p class="malumot">
+                        {versiyalar.get(i.slug)!.raqam}
+                        {versiyalar.get(i.slug)!.sinov && ' · sinov'}
+                      </p>
+                    )}
                   </div>
                 </article>
               </li>

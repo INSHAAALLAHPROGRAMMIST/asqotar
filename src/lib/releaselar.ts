@@ -10,6 +10,8 @@ export interface Fayl {
   izoh?: string;
   url: string;
   hajm: number;
+  /** GitHub release faylining o‘zida hisoblagan xesh */
+  sha256?: string;
 }
 
 export interface Versiya {
@@ -26,7 +28,7 @@ interface GhRelease {
   prerelease: boolean;
   published_at: string;
   html_url: string;
-  assets: { name: string; size: number; browser_download_url: string }[];
+  assets: { name: string; size: number; browser_download_url: string; digest?: string | null }[];
 }
 
 const kesh = new Map<string, Promise<GhRelease[]>>();
@@ -68,7 +70,7 @@ export async function oxirgiVersiya(ilova: Ilova): Promise<Versiya | null> {
     const manba = eskidan ? mos : [oxirgi];
     const asset = manba.flatMap((r) => r.assets).find((a) => namuna.test(a.name));
     if (!asset) throw new Error(`${ilova.nom} ${oxirgi.tag_name}: ${namuna} fayli yöq`);
-    return { nom: asset.name, yorliq, izoh, url: asset.browser_download_url, hajm: asset.size };
+    return { nom: asset.name, yorliq, izoh, url: asset.browser_download_url, hajm: asset.size, sha256: asset.digest?.replace(/^sha256:/, '') };
   });
 
   return {

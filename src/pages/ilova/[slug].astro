@@ -60,6 +60,18 @@ const belgilar = [
             </a>
           ))}
         </div>
+        {versiya.fayllar.some((f) => f.sha256 && !f.nom.endsWith('.sha256')) && (
+          <details class="malumot" style="overflow-wrap: anywhere">
+            <summary>Fayllarning SHA-256 xeshi</summary>
+            {versiya.fayllar
+              .filter((f) => f.sha256 && !f.nom.endsWith('.sha256'))
+              .map((f) => (
+                <p>
+                  {f.nom}: <code>{f.sha256}</code>
+                </p>
+              ))}
+          </details>
+        )}
         <p class="malumot">
           Versiya {versiya.raqam}
           {versiya.sinov && ' (sinov)'} · <time datetime={versiya.sana}>{versiya.sana}</time> · {ilova.talab} ·{' '}
