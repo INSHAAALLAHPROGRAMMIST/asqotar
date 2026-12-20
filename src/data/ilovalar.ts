@@ -26,6 +26,8 @@ export interface Ilova {
   /** Davra: Telegram kodi asosida, litsenziyasi GPL-2.0 yoki keyingi versiya */
   gpl?: boolean;
   repo: string;
+  /** Android: APK imzo sertifikatining SHA-256 barmoq izi (release CI'dagi apksigner chiqişidan) */
+  imzo?: string;
   talab: string;
   /** Karuselda ilovalar soni toq bölişi şart: juft bölib qolsa, bittasi vaqtinça çetda turadi */
   karuseldaEmas?: boolean;
@@ -76,6 +78,7 @@ export const ilovalar: Ilova[] = [
       "Ilova içidagi uçinçi tomon kutubxonalari öz litsenziyasida (repodagi NOTICE.md).",
     ],
     repo: 'pdf-korgich',
+    imzo: '8904cafcf5126100cadc33c87d549e3a6780da6de268c8ac810a084d4fb08bfd',
     talab: 'Android 8.0 va undan yangi',
     imkoniyatlar: [
       'PDF, parolli fayllar ham; matn tanlaş, qidiriş, mundarija, qoronği rejim',
@@ -137,6 +140,7 @@ export const ilovalar: Ilova[] = [
       "Savollar matniga mualliflik huquqi uçun test tuzuvçi javob beradi.",
     ],
     repo: 'sinov',
+    imzo: '81619dbc734320d0c3bfbbdd3d7f2739afd771f442bf4f88541f91ec2f6962d7',
     talab: 'Android 8.0 va undan yangi',
     imkoniyatlar: [
       'Bitta yoki bir neça javob, yozma javob, tartiblaş, moslaştiriş',
@@ -185,6 +189,7 @@ export const ilovalar: Ilova[] = [
       "Ovozli kiritiş modeli: Ovoz STT v1 220M (Apache-2.0), asosi GigaAM (MIT).",
     ],
     repo: 'alifbo-klaviatura',
+    imzo: '5f232c4a02ed99929ee9bc02e35e270e83f373c8c0d2a7ae6960457dcafb17ab',
     talab: 'Android 8.0 va undan yangi',
     imkoniyatlar: [
       'Yangi özbek alifbosi (Ö Ğ Ş Ç, tutuq belgisi), tezkor va bir qöl maketlari',
@@ -249,6 +254,7 @@ export const ilovalar: Ilova[] = [
       "Ovoz modeli: Gapiring by Gapi, CC BY 4.0; audioni tarqatganda manbani körsating.",
     ],
     repo: 'ovoz-studiya-android',
+    imzo: '8b6fa5438788987a0a5e59f20219eb365458c97b61fc31f5f26de260a7ddaff5',
     talab: 'Android 7.0 va undan yangi',
     imkoniyatlar: [
       'Ikki ovoz, bir neça uslub; bir matnda bir neça ovoz',
@@ -296,6 +302,7 @@ export const ilovalar: Ilova[] = [
       "Dastlabki versiya: kutilmagan xato bölişi mumkin.",
     ],
     repo: 'toza-tel',
+    imzo: '6cdde06ee8d0fc7d2d4fdd377a00c8c9bc1579c9b9fda2be557c7165c33c715d',
     talab: 'Android 8.0 va undan yangi',
     imkoniyatlar: [
       'Vaqtinçalik fayllar, eskizlar keşi, böş papkalar, çala yuklamalar',
@@ -355,7 +362,7 @@ export const ilovalar: Ilova[] = [
     ],
     ogohlantirish: 'Muhim kompyuterda avval tiklaş nuqtasini tayyorlang.',
     release: {
-      teg: /^v\d/,
+      teg: /^v[\d.]+$/,
       fayllar: [
         { namuna: /\.exe$/, yorliq: 'EXE yuklab oliş', izoh: 'örnatiş talab qilinmaydi' },
         { namuna: /\.exe\.sha256$/, yorliq: 'SHA-256', izoh: 'fayl butunligini tekşiriş' },
@@ -543,6 +550,7 @@ export const ilovalar: Ilova[] = [
     gpl: true,
     mualliflik: 'Asosi: Telegram for Android 13.4.4. Kod GPL-2.0 yoki keyingi versiya ostida.',
     repo: 'davra',
+    imzo: '158c913aa50af5f66321abffd5e67eafbda7e496a6dfdc8845d83b57139cb72a',
     talab: 'Android 6.0 va undan yangi, 64 bitli telefon',
     imkoniyatlar: [
       '«Yaqinlarim» bölimi: muhim sanalar va eslatmalar',

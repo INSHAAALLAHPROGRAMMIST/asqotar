@@ -111,5 +111,13 @@ const belgilar = [
     <a href={manba}>Manba kodi GitHub’da</a>
   </p>
   {ilova.mualliflik && <p class="malumot">{ilova.mualliflik}</p>}
+  {
+    ilova.imzo && (
+      <p class="malumot" style="overflow-wrap: anywhere">
+        APK imzo sertifikati (SHA-256): <code>{ilova.imzo}</code>. Rasmiy faylda aynan şu barmoq izi turadi;
+        boşqaçasi çiqsa, örnatmang.
+      </p>
+    )
+  }
   <p class="malumot">{ilova.eskiImlo}</p>
 </Asos>
