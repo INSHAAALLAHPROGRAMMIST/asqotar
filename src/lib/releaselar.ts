@@ -72,7 +72,7 @@ export async function oxirgiVersiya(ilova: Ilova): Promise<Versiya | null> {
   });
 
   return {
-    raqam: oxirgi.tag_name.replace(/^(soz-)?v/, ''),
+    raqam: oxirgi.tag_name.replace(/^(soz-)?v/, '').replace(/-linux$/, ''),
     sana: oxirgi.published_at.slice(0, 10),
     sinov: oxirgi.prerelease,
     sahifa: oxirgi.html_url,

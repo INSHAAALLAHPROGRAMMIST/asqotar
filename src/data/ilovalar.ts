@@ -14,7 +14,7 @@ export interface Ilova {
   slug: string;
   nom: string;
   rang: string;
-  platforma: 'Android' | 'Windows';
+  platforma: 'Android' | 'Windows' | 'Linux';
   /** <title> va qidiruv uçun: eski yozilişi ham qöşilgan */
   sarlavha: string;
   tavsif: string;
@@ -376,6 +376,54 @@ export const ilovalar: Ilova[] = [
       ],
     },
     savollar: [smartScreen],
+  },
+  {
+    slug: 'toza-linux',
+    nom: 'TozaLinux',
+    rang: '#0C6E8A',
+    platforma: 'Linux',
+    sarlavha: 'TozaLinux: Linux uçun reklamasiz tozalagiç (Linux kompyuterni tozalaş)',
+    tavsif:
+      'Linux uçun internetsiz tozalagiç: brauzer keşi, eskizlar, pip keşi, vaqtinçalik fayllar. Buyruq qatori va oyna.',
+    qisqa: 'Linux’da keş va vaqtinçalik fayllarni tozalaydi, avval körsatib söraydi.',
+    eskiImlo: "TozaLinux — Linux kompyuterini tozalash dasturi: kesh va vaqtinchalik fayllar.",
+    shartlar: [
+      "O‘chirilgan fayllar korzinaga tushmaydi va qaytmaydi: avval --scan bilan ko‘rib chiqing.",
+      "Root huquqi bilan faqat o‘z kompyuteringizda yoki egasining ruxsati bilan ishlating.",
+    ],
+    repo: 'toza-pc',
+    talab: 'Linux, Python 3.10 yoki yangisi; oyna uçun Tk',
+    karuseldaEmas: true,
+    imkoniyatlar: [
+      'Brauzerlar keşi (Chrome, Chromium, Brave, Edge, Firefox), eskizlar, pip va grafika keşi, /tmp dagi eski fayllaringiz',
+      'Oçirişdan oldin hajmni körsatadi va tasdiq söraydi',
+      'Buyruq qatori va oynali rejim; örnatiş kerak emas',
+      'Symlink papkalarga va boşqa diskka kirmaydi',
+    ],
+    chegaralar: [
+      'Ilk sinov varianti: haqiqiy iş stolida (GNOME, KDE) va root talab qiladigan turlarda qölda sinalmagan',
+    ],
+    ogohlantirish: 'Öçirilgan fayl qaytmaydi: avval «--scan» bilan körib çiqing.',
+    release: {
+      teg: /-linux$/,
+      fayllar: [
+        { namuna: /^tozalinux\.pyz$/, yorliq: 'tozalinux.pyz yuklab oliş', izoh: 'python3 bilan işlaydi' },
+        { namuna: /^tozalinux\.pyz\.sha256$/, yorliq: 'SHA-256', izoh: 'fayl butunligini tekşiriş' },
+      ],
+    },
+    maxfiylik: {
+      internet: 'Dastur internetga ulanmaydi va heç narsa yubormaydi.',
+      saqlanadi: 'Jurnal kompyuteringizdagi ~/.local/state/tozalinux papkasida turadi.',
+      ochirish: 'tozalinux.pyz faylini öçiriş kifoya; jurnalni ham olib taşlaş uçun ~/.local/state/tozalinux papkasini öçiring.',
+      ruxsatlar: [{ nom: 'Root (sudo), ixtiyoriy', nega: 'faqat APT paketlari va core dump fayllarini tozalaş uçun' }],
+    },
+    savollar: [
+      {
+        savol: 'Qanday işga tuşiriladi?',
+        javob:
+          'Faylni yuklab oling va «python3 tozalinux.pyz --scan» buyrugʼini yozing: u heç narsa öçirmaydi. Tozalaş uçun «--clean».',
+      },
+    ],
   },
   {
     slug: 'driver-updater',
