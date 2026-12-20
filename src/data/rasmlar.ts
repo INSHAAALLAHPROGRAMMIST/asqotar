@@ -6,6 +6,11 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
     { fayl: 'pdf-korgich-2.webp', alt: 'PDF Körgiç: belgi va yozuv asboblari', en: 400, boy: 811 },
     { fayl: 'pdf-korgich-3.webp', alt: 'PDF Körgiç: fayl asboblari (siqiş, parol, soliştiriş, tuzatiş)', en: 400, boy: 590 },
   ],
+  'ovoz-studiyasi': [
+    { fayl: 'ovoz-studiyasi-1.webp', alt: 'Ovoz Studiyasi: matn kiritiş', en: 400, boy: 812 },
+    { fayl: 'ovoz-studiyasi-2.webp', alt: 'Ovoz Studiyasi: ovoz, uslub, tezlik va saqlaş', en: 400, boy: 753 },
+    { fayl: 'ovoz-studiyasi-3.webp', alt: 'Ovoz Studiyasi: matn bölaklari', en: 400, boy: 774 },
+  ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
   ],
