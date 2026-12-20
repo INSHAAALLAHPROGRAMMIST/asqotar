@@ -11,6 +11,15 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
     { fayl: 'ovoz-studiyasi-2.webp', alt: 'Ovoz Studiyasi: ovoz, uslub, tezlik va saqlaş', en: 400, boy: 753 },
     { fayl: 'ovoz-studiyasi-3.webp', alt: 'Ovoz Studiyasi: matn bölaklari', en: 400, boy: 774 },
   ],
+  davra: [
+    { fayl: 'davra-1.webp', alt: 'Davra: çatlar', en: 400, boy: 814 },
+    { fayl: 'davra-2.webp', alt: 'Davra: Yaqinlarim', en: 400, boy: 814 },
+    { fayl: 'davra-3.webp', alt: 'Davra: sozlamalar', en: 400, boy: 814 },
+    { fayl: 'davra-4.webp', alt: 'Davra: profil', en: 400, boy: 814 },
+    { fayl: 'davra-5.webp', alt: 'Davra: oila albomi', en: 400, boy: 814 },
+    { fayl: 'davra-6.webp', alt: 'Davra: zaxira nusxa', en: 400, boy: 814 },
+    { fayl: 'davra-7.webp', alt: 'Davra: yordam va versiya', en: 400, boy: 814 },
+  ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
   ],
