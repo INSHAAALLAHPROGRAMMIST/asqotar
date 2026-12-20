@@ -26,6 +26,10 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
     { fayl: 'driver-updater-3.webp', alt: 'Driver Updater: internetsiz kompyuter', en: 900, boy: 675 },
     { fayl: 'driver-updater-4.webp', alt: 'Driver Updater: zaxira', en: 900, boy: 675 },
   ],
+  muqova: [
+    { fayl: 'muqova-1.webp', alt: 'Muqova: bosh sahifa', en: 1100, boy: 646 },
+    { fayl: 'muqova-2.webp', alt: 'Muqova: hujjatlar bitta oynada, tablarda', en: 1100, boy: 647 },
+  ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
   ],
