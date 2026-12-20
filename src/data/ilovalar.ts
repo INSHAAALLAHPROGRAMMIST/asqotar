@@ -309,6 +309,7 @@ export const ilovalar: Ilova[] = [
     imkoniyatlar: [
       'Vaqtinçalik fayllar, eskizlar keşi, böş papkalar, çala yuklamalar',
       'Ilovalarni hajm, keş va işlatilgan sana böyiça saralaş',
+      'Eng köp keş yiğgan ilovalar röyxati va tizim xotira oynasiga ötiş',
       '50 MB dan katta fayllar',
       'Ekran yoki bildirişnomalarni öqiy oladigan ilovalar haqida ogohlantiriş',
     ],
@@ -608,11 +609,13 @@ export const ilovalar: Ilova[] = [
       'GIF va stikerlar tavsiyasisiz rejim',
       '7 tagaça akkaunt, guruhlaş va PIN bilan yaşiriş',
       'Yuborgan fayllar qidiruvi va öz maʼlumotlaringiz zaxirasi',
+      'APK qalqoni: çatdagi APK’ni örnatişdan oldin yuboruvçi, imzo va xavfli ruxsatlarini körsatadi',
     ],
     chegaralar: [
       'Internet va Telegram akkaunti kerak',
       'Kanallarda Telegramning homiylik xabarlari körinadi',
       'Faqat 64 bitli telefonlarda işlaydi',
+      'APK qalqoni antivirus emas va faqat Davra içida oçilgan fayllarga işlaydi',
       'Dastlabki sinov versiyasi: telefonlarda keng sinalmagan',
     ],
     ogohlantirish:
