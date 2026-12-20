@@ -20,6 +20,12 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
     { fayl: 'davra-6.webp', alt: 'Davra: zaxira nusxa', en: 400, boy: 814 },
     { fayl: 'davra-7.webp', alt: 'Davra: yordam va versiya', en: 400, boy: 814 },
   ],
+  'driver-updater': [
+    { fayl: 'driver-updater-1.webp', alt: 'Driver Updater: yangilaş bölimi', en: 900, boy: 674 },
+    { fayl: 'driver-updater-2.webp', alt: 'Driver Updater: drayver qidiriş', en: 900, boy: 675 },
+    { fayl: 'driver-updater-3.webp', alt: 'Driver Updater: internetsiz kompyuter', en: 900, boy: 675 },
+    { fayl: 'driver-updater-4.webp', alt: 'Driver Updater: zaxira', en: 900, boy: 675 },
+  ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
   ],
