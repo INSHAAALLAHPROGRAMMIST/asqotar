@@ -1,0 +1,24 @@
+// Ilova sahifasidagi ekran rasmlari (public/skrin). Android rasmlari CI emulyatoridan olingan.
+export const rasmlar: Record<string, { fayl: string; alt: string; en: number; boy: number }[]> = {
+  'toza-linux': [
+    { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
+  ],
+  'toza-pc': [
+    { fayl: 'toza-pc-1.webp', alt: 'TozaPC: Tozalash sahifasi', en: 1000, boy: 696 },
+  ],
+  'md-korgich': [
+    { fayl: 'md-korgich-1.webp', alt: 'MD Körgiç: jadval, formula va kod bilan hujjat', en: 900, boy: 742 },
+  ],
+  'sinov': [
+    { fayl: 'sinov-1.webp', alt: 'Sinov: testlar röyxati', en: 400, boy: 711 },
+    { fayl: 'sinov-2.webp', alt: 'Sinov: test natijasi', en: 400, boy: 711 },
+  ],
+  'soz': [
+    { fayl: 'soz-1.webp', alt: 'Söz klaviaturasi', en: 720, boy: 452 },
+    { fayl: 'soz-2.webp', alt: 'Söz: bufer paneli', en: 720, boy: 452 },
+  ],
+  'toza-tel': [
+    { fayl: 'toza-tel-1.webp', alt: 'TozaTel: chiqindilarni tozalaş', en: 400, boy: 867 },
+    { fayl: 'toza-tel-2.webp', alt: 'TozaTel: ilovalar röyxati', en: 400, boy: 867 },
+  ],
+};

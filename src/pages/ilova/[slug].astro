@@ -1,4 +1,5 @@
 ---
+import { rasmlar } from '../../data/rasmlar';
 import Asos from '../../layouts/Asos.astro';
 import { ilovalar, type Ilova } from '../../data/ilovalar';
 import { EGA, hajm, oxirgiVersiya } from '../../lib/releaselar';
@@ -84,6 +85,16 @@ const belgilar = [
   }
 
   {ilova.ogohlantirish && <p class="ogoh">{ilova.ogohlantirish}</p>}
+
+  {
+    rasmlar[ilova.slug] && (
+      <div class="skrinlar">
+        {rasmlar[ilova.slug].map((r) => (
+          <img src={`/skrin/${r.fayl}`} alt={r.alt} width={r.en} height={r.boy} loading="lazy" />
+        ))}
+      </div>
+    )
+  }
 
   <h2>Nima qiladi</h2>
   <ul>{ilova.imkoniyatlar.map((m) => <li>{m}</li>)}</ul>
