@@ -3,6 +3,7 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
   'pdf-korgich': [
     { fayl: 'pdf-korgich-1.webp', alt: 'PDF Körgiç: asboblar (sahifalar va rasm bilan)', en: 400, boy: 811 },
     { fayl: 'pdf-korgich-2.webp', alt: 'PDF Körgiç: belgi va yozuv asboblari', en: 400, boy: 811 },
+    { fayl: 'pdf-korgich-3.webp', alt: 'PDF Körgiç: fayl asboblari (siqiş, parol, soliştiriş, tuzatiş)', en: 400, boy: 590 },
   ],
   'toza-linux': [
     { fayl: 'toza-linux-1.webp', alt: 'TozaLinux oynasi: tozalash turlari', en: 569, boy: 540 },
