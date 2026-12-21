@@ -5,6 +5,7 @@
 //   node scripts/kanal.mjs yubor fayl.html --quruq   yubormaydi, matnni körsatadi
 //   node scripts/kanal.mjs yubor fayl.html --rasm rasm.png   rasmli post (matn 1024 belgigaça)
 //   node scripts/kanal.mjs boy fayl.html [--quruq]   boy (rich) post: jadval, yoyiladigan bölimlar, rasm, tugma
+//       boy'ga lokal rasm: --media id=rasm.png (matnda <img src="tg://photo?id=id"/>)
 //   node scripts/kanal.mjs ochir 12              kanaldagi 12-postni öçiradi
 //   node scripts/kanal.mjs kanal-rasm rasm.png   kanal rasmini almaştiradi
 //   node scripts/kanal.mjs kanal-bio bio.txt     kanal tavsifini almaştiradi (255 belgigaça)
@@ -199,7 +200,19 @@ async function yubor() {
 async function boy() {
   if (!fayl) throw new Error('Matn faylini ayting: node scripts/kanal.mjs boy fayl.html');
   const matn = readFileSync(fayl, 'utf8').replace(/^﻿/, '').trim();
-  const media = (matn.match(/<(img|video|audio)\b/g) ?? []).length;
+  const media = (matn.match(/<(img|video|audio|tg-document)\b/g) ?? []).length;
+  // --media id=fayl.png: matnda <img src="tg://photo?id=id"/> orqali işlatiladi
+  const lokal = bayroqlar.flatMap((b, i) => {
+    if (b !== '--media') return [];
+    const [id, ...qolgan] = (bayroqlar[i + 1] ?? '').split('=');
+    const yol = qolgan.join('=');
+    if (!/^[\w-]{1,64}$/.test(id) || !yol) throw new Error('--media id=fayl.png şaklida bölsin');
+    if (!matn.includes(`tg://photo?id=${id}`)) throw new Error(`Matnda tg://photo?id=${id} yö'q`);
+    return [{ id, baytlar: readFileSync(yol) }];
+  });
+  for (const [, id] of matn.matchAll(/tg:\/\/photo\?id=([\w-]+)/g)) {
+    if (!lokal.some((m) => m.id === id)) throw new Error(`--media ${id}=fayl.png berilmagan`);
+  }
   const bloklar = (matn.match(/<(p|h[1-6]|li|tr|details|table|ul|ol|blockquote|figure|hr|footer|img)\b/g) ?? []).length;
   if (matn.length > 32768) throw new Error(`Matn uzun: ${matn.length} belgi (çegara 32768)`);
   if (media > 50) throw new Error(`Media köp: ${media} (çegara 50)`);
@@ -208,10 +221,17 @@ async function boy() {
     console.log(`${matn.length} belgi, ${media} media, taxminan ${bloklar} blok; yuborilmadi`);
     return;
   }
-  const xabar = await api(tokenOl(), 'sendRichMessage', {
-    chat_id: KANAL,
-    rich_message: { html: matn },
-  });
+  let tana = { chat_id: KANAL, rich_message: { html: matn } };
+  if (lokal.length) {
+    tana = new FormData();
+    tana.set('chat_id', KANAL);
+    tana.set('rich_message', JSON.stringify({
+      html: matn,
+      media: lokal.map((m) => ({ id: m.id, media: { type: 'photo', media: `attach://f_${m.id}` } })),
+    }));
+    for (const m of lokal) tana.set(`f_${m.id}`, new Blob([m.baytlar], { type: 'image/png' }), `${m.id}.png`);
+  }
+  const xabar = await api(tokenOl(), 'sendRichMessage', tana);
   console.log(`Yuborildi: https://t.me/${KANAL.slice(1)}/${xabar.message_id}`);
 }
 
