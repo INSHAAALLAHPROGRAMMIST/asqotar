@@ -175,7 +175,9 @@ async function yubor() {
   const rasmYoli = bayroqlar.includes('--rasm') ? bayroqlar[bayroqlar.indexOf('--rasm') + 1] : null;
   let xabar;
   if (rasmYoli) {
-    if (matn.length > 1024) throw new Error(`Rasmli postning matni 1024 belgidan oşmasin (hozir ${matn.length})`);
+    // Telegram çegarani HTML teglarisiz matn böyiça hisoblaydi
+    const uzunlik = matn.replace(/<[^>]+>/g, '').replace(/&(lt|gt|amp|quot);/g, ' ').length;
+    if (uzunlik > 1024) throw new Error(`Rasmli postning matni 1024 belgidan oşmasin (hozir ${uzunlik})`);
     const forma = rasmForma(rasmYoli);
     forma.set('chat_id', KANAL);
     forma.set('caption', matn);
