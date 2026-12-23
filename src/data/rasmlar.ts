@@ -1,4 +1,4 @@
-// Ilova sahifasidagi ekran rasmlari (public/skrin). Android rasmlari CI emulyatoridan olingan.
+// Ilova sahifasidagi ekran rasmlari (public/skrin). Android rasmlari CI emulyatoridan olingan. Söz 3–5: egasining telefonidan, şaxsiy nomlar xiralaştirilgan.
 export const rasmlar: Record<string, { fayl: string; alt: string; en: number; boy: number }[]> = {
   'pdf-korgich': [
     { fayl: 'pdf-korgich-bosh.webp', alt: 'PDF Körgiç: oçilgan fayllar', en: 400, boy: 720 },
@@ -46,6 +46,9 @@ export const rasmlar: Record<string, { fayl: string; alt: string; en: number; bo
   'soz': [
     { fayl: 'soz-1.webp', alt: 'Söz klaviaturasi', en: 720, boy: 452 },
     { fayl: 'soz-2.webp', alt: 'Söz: bufer paneli', en: 720, boy: 452 },
+    { fayl: 'soz-3.webp', alt: 'Söz: şifrlangan parollar ombori sozlamalari', en: 600, boy: 471 },
+    { fayl: 'soz-4.webp', alt: 'Söz: parollarni Yandex Brauzer yoki Chrome’dan köçiriş', en: 400, boy: 880 },
+    { fayl: 'soz-5.webp', alt: 'Söz: parollar zaxirasini telefonga saqlaş', en: 400, boy: 880 },
   ],
   'toza-tel': [
     { fayl: 'toza-tel-1.webp', alt: 'TozaTel: chiqindilarni tozalaş', en: 400, boy: 867 },

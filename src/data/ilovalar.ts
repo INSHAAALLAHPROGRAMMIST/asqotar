@@ -200,11 +200,13 @@ export const ilovalar: Ilova[] = [
       'Kirill, yangi alifbo va eski imlo orasida almaştiriş',
       'Nusxalar tarixi, emoji, şifrlangan parollar ombori',
       'Brauzerda parolni avtotöldiriş (Android 9 va undan yangi): har saytning paroli alohida saqlanadi',
-      'Saqlangan parollarni telefon qulfi bilan köriş, zaif va takrorlanganlarini belgilaş',
+      'Saqlangan parollarni telefon qulfi bilan köriş va qidiriş, zaif va takrorlanganlarini belgilaş',
+      'Parollarni Yandex Brauzer yoki Chrome’dan köçiriş: parolli arxiv (zip) yoki jadval (csv) telefonning özida öqiladi',
       'Bufer maxfiyroq: PIN maydonida taklif yöq; qadalmagan nusxalar 1/6/12/24 soatdan keyin öçadi (standart 24 soat); 4–8 xonali SMS kodlari va karta raqamlari buferga qöşilmaydi',
     ],
     chegaralar: [
       'Parol avtotöldirişi Chrome’da sinalgan, Yandex Brauzerda işlamadi',
+      'Köçiriş Yandex Brauzerning parolli arxivi bilan telefonda sinalgan; Chrome’ning csv fayli bilan hali sinalmagan',
       'Bufer himoyasi testlardan ötgan, telefonda hali sinalmagan',
       'Ovozli APK katta, telefonda jami qariyb 450 MB joy oladi',
       'Tezkor maketga könikiş uçun bir neça hafta kerak böladi',
@@ -244,6 +246,11 @@ export const ilovalar: Ilova[] = [
         savol: 'Brauzerda parol avtotöldirişi qanday yoqiladi?',
         javob:
           'Söz sozlamalarida Parollar → «Brauzerdagi parollar» bölimidan Söz’ni avtotöldiriş xizmati qilib tanlang. Keyin Chrome’ning öz sozlamalarida ham boşqa avtotöldiriş xizmatiga ruxsat bering («Autofill using another service»).',
+      },
+      {
+        savol: 'Yandex Brauzer yoki Chrome’dagi parollarni Söz’ga qanday köçiraman?',
+        javob:
+          'Brauzer sozlamalarida parollarni faylga eksport qiling (Yandex’da arxivga parol qöyiş mumkin). Keyin Söz sozlamalari → Parollar → «Boşqa menejerdan köçiriş» ni bosib, faylni tanlang va arxiv parolini yozing. Söz’da avvaldan saqlangan parollar almaştirilmaydi. Köçirib bölgaç, eksport faylini telefondan va savatdan öçiring: unda hamma parolingiz bor.',
       },
       nomalumManba,
     ],
