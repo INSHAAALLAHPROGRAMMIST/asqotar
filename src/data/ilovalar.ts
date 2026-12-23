@@ -199,9 +199,12 @@ export const ilovalar: Ilova[] = [
       'Ovozli kiritiş: «Ovozli APK»da model içida keladi, kiçik APK’ga alohida qöşiladi',
       'Kirill, yangi alifbo va eski imlo orasida almaştiriş',
       'Nusxalar tarixi, emoji, şifrlangan parollar ombori',
+      'Brauzerda parolni avtotöldiriş (Android 9 va undan yangi): har saytning paroli alohida saqlanadi',
+      'Saqlangan parollarni telefon qulfi bilan köriş, zaif va takrorlanganlarini belgilaş',
       'Bufer maxfiyroq: PIN maydonida taklif yöq; qadalmagan nusxalar 1/6/12/24 soatdan keyin öçadi (standart 24 soat); 4–8 xonali SMS kodlari va karta raqamlari buferga qöşilmaydi',
     ],
     chegaralar: [
+      'Parol avtotöldirişi Chrome’da sinalgan, Yandex Brauzerda işlamadi',
       'Bufer himoyasi testlardan ötgan, telefonda hali sinalmagan',
       'Ovozli APK katta, telefonda jami qariyb 450 MB joy oladi',
       'Tezkor maketga könikiş uçun bir neça hafta kerak böladi',
@@ -236,6 +239,11 @@ export const ilovalar: Ilova[] = [
         savol: 'Android «yozganlaringizni yiğişi mumkin» deb ogohlantiradi. Bu nima?',
         javob:
           'Android bu ogohlantirişni keyin örnatilgan har qanday klaviatura uçun körsatadi. Söz’da internet ruxsati yöqligi uçun u maʼlumot yubora olmaydi.',
+      },
+      {
+        savol: 'Brauzerda parol avtotöldirişi qanday yoqiladi?',
+        javob:
+          'Söz sozlamalarida Parollar → «Brauzerdagi parollar» bölimidan Söz’ni avtotöldiriş xizmati qilib tanlang. Keyin Chrome’ning öz sozlamalarida ham boşqa avtotöldiriş xizmatiga ruxsat bering («Autofill using another service»).',
       },
       nomalumManba,
     ],
