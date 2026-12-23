@@ -284,7 +284,7 @@ export const ilovalar: Ilova[] = [
     },
     maxfiylik: {
       internet: 'Ilovada internet ruxsati yöq: kiritgan matningiz va ovoz telefondan çiqmaydi.',
-      saqlanadi: 'Loyiha va audio fayllar faqat telefoningizda turadi. Akkaunt, reklama va kuzatuv yöq.',
+      saqlanadi: 'Loyiha va audio fayllar faqat telefoningizda turadi. 0.1.12 dan boşlab yozilgan matn Android zaxira nusxasiga (Google hisobiga) ham qöşilmaydi. Akkaunt, reklama va kuzatuv yöq.',
       ruxsatlar: [],
     },
     savollar: [
